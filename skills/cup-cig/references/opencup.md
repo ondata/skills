@@ -1,7 +1,7 @@
 # OpenCUP: Project Metadata
 
 **Base URL:** `https://api.sogei.it/rgs/opencup/o/extServiceApi/v1/opendataes/cup/{CUP}`
-**Auth:** IBM API headers (`x-ibm-client-id`, `x-ibm-client-secret`)
+**Auth:** IBM API headers (`x-ibm-client-id`, `x-ibm-client-secret`) — HTTP Basic (`-u "$ID:$SECRET"`) works too, byte-identical response, verified 2026-10-10
 
 ### Look up a single CUP
 
@@ -65,7 +65,7 @@ knowing:
 | `COMUNI`, `PROVINCE`, `REGIONI` | territorial codes (**see the vintage warning below**) |
 | `LOC_COMUNI`, `LOC_PROVINCE`, `LOC_REGIONI` | the same, as names |
 | `IMPORTO_COSTO_PROGETTO` / `IMPORTO_FINANZIAMENTO` | total cost vs funding — not always equal |
-| `NUMERO_CUP_COLLEGATI` | linked projects: a CUP↔CUP graph |
+| `NUMERO_CUP_COLLEGATI` | linked projects: the master/collegati graph only. It stays `0` on substitutions, mergers and splits, which the API does not expose at all — those live in the bulk's `CUP_IN_RELAZIONE` |
 | `DESC_NATURA`, `DESC_TIPOLOGIA_INTERVENTO`, `DESC_SETTORE_INTERVENTO`, `DESC_SOTTO_SETTORE_INTERVENTO`, `DESC_CATEGORIA_INTERVENTO` | the CUP classification already decoded — no need to parse the code |
 | `DATA_GENERAZIONE` | when the CUP was issued (`YYYYMMDDhhmmss`) |
 | `CF_BENEFICIARIO` | masked (`****`) when it is a natural person |
@@ -127,10 +127,20 @@ published while surviving in documents and datasets. Publication decrees state i
 Verified: `B48E21000140001` is in OpenCUP, both superseded codes are not — **although ANAC
 still holds their CIG**, because the tenders were run under the old codes.
 
+**Recipe — from a dead CUP to the one that replaced it, in one query.** No documents needed: scan
+`CUP_IN_RELAZIONE` on the mirror. About 6 seconds over HTTP, nothing downloaded.
+
+```bash
+duckdb -c "SELECT CUP, CUP_IN_RELAZIONE, RUOLO_IN_RELAZIONE, DESC_TIPO_RELAZIONE FROM 'https://data.source.coop/ondata/opencup/progetti.parquet' WHERE CUP_IN_RELAZIONE LIKE '%B17H21003520001%';"
+```
+
+The column is NULL for all but 5.173 rows, so it compresses hard and the full scan stays cheap —
+but it *is* a full scan, not a row-group lookup: `CUP_IN_RELAZIONE` is not the sort key.
+
 Practical consequences:
 
-- a "missing" CUP may be a **predecessor**: search the source documents for `già <CUP>`
-  before concluding anything;
+- a "missing" CUP may be a **predecessor**: run the query above, or search the source documents
+  for `già <CUP>`, before concluding anything;
 - source files often keep both, sometimes in the **same cell** (`X – Y – Z`), so splitting a
   multi-code cell by pattern can turn one project into three;
 - historical CUPs remain the right key for the tenders of their own era.
@@ -138,10 +148,19 @@ Practical consequences:
 The mechanism is codified: Delibera CIPE 63/2020 calls it «sostituzione» — the object, purpose,
 location or perimeter of the intervention changes substantially, the original CUP is revoked and
 a new one issued, and the titolare can change with it. **Neither the API nor the portal publishes
-the revoked code**, because both carry only active and closed CUPs; a separate file in the open
-data section is reported to hold the revoked and cancelled ones (not verified here). There is no
-public «superseded by» chain: `CUP_IN_RELAZIONE` exists in the record but is filled at the
-titolare's discretion and is empty in the cases checked.
+the revoked code**, because both carry only active and closed CUPs; the revoked and cancelled ones
+live in a separate file in the open data section — verified 2026-10-10: `B17H21003520001` is there,
+with `STATO_PROGETTO` `REVOCATO`, and so are five of the other codes that resolved nowhere else.
+That file's own header is unusable, see the warning below.
+
+**The «superseded by» chain does exist in the bulk, and only there.** In the 2026-10-05 snapshot
+5.173 CUPs carry `CUP_IN_RELAZIONE`, each with `RUOLO_IN_RELAZIONE` (`SOSTITUISCE`, or `SOSTITUITO` on the few records that point the other way) and
+`DESC_TIPO_RELAZIONE` (`SOSTITUZIONE`, `FUSIONE`, `SCISSIONE`) beside it: `B48E21000140001` holds
+`B17H21003520001;B47H21004700001;` with `FUSIONE`. The API response carries **none of those three
+fields**, and `NUMERO_CUP_COLLEGATI` stays `0` on cases of all three types — while it does report
+the *other* link, master and collegati, correctly (two CUPs with `CUP_MASTER` set answer with the
+right master and 3 and 10 linked). So the substitution relation is bulk-only; the master/collegati
+graph is in both.
 
 This explains only part of the unresolved codes. For the rest no explanation was found, and
 some have suspicious shapes (`G27B18000000000`) — transcription errors that still pass a
@@ -313,6 +332,22 @@ Plus thematic extracts, all one-off snapshots — not kept in step with the main
 `File+CUP+opencup+pnrr_PNRR+febbraio+2024_1.zip` (PNRR, Feb 2024),
 `Dataset-progetti-emergenza-covid-al-30.04.2021.zip`, `Incentivi+ad+unità+produttive.zip`,
 `Zone+franche+urbane+-+OpenCUP.rar`.
+
+### Revoked and cancelled CUPs — the only place they are published
+
+`https://www.opencup.gov.it/portale/web/opencup/elenco-cup-revocati-e-cancellati` links
+`Revocati_Cancellati_Csv_.zip` (9 CSVs, ~840 MB unzipped) and an XML twin. It is republished with
+the monthly batch — same `Last-Modified` day as the four archives. **This is the only published
+home of a revoked code**: neither the API, nor the portal, nor `progetti` carries it. When a
+well-formed CUP resolves nowhere, look here before concluding it never existed, and read
+`STATO_PROGETTO` (4th field) to tell `REVOCATO` from `CANCELLATO`.
+
+⚠ **Its header does not match its rows, so it cannot be loaded as it stands.** The header names 71
+columns, the rows carry 68 values, and the drift starts around column 26, not at the end — the XML
+has the same defect, with values under the wrong tags (`<FLAG_TIPO_GENERICO>23-APR-2013</…>`). Read
+with its own header, DuckDB discards every row. Still true in the 2026-10-05 release, reported to
+the source and unfixed. Workaround: read each line as a single string and split by position, which
+is safe only for the fields **before** the drift — CUP, descrizione, anno, stato are fields 1 to 4.
 
 ### Practical notes
 

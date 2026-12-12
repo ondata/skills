@@ -1,11 +1,11 @@
 ---
 name: cup-cig
 description: Guide users monitoring Italian public procurement to extract detailed information from lists of CUP (Codice Unico di Progetto) and CIG (Codice Identificativo Gara). Use when the user wants to look up project metadata, financial status, or tender details for Italian public contracts.
-compatibility: Requires curl, jq, bash, internet access. Bulk sources also need duckdb, unzip and iconv; resolving territorial codes at a date needs the opensituas CLI; querying published notices needs the anac-pl CLI; scripts/cig-fetch.sh needs agent-browser and timeout. OpenCUP API requires OPENCUP_API_CLIENT_ID and OPENCUP_API_CLIENT_SECRET environment variables. OpenCoesione works without credentials; OPEN_COESIONE_USER and OPEN_COESIONE_PWD are optional and raise its rate limit.
+compatibility: Requires curl, jq, bash, internet access. Bulk sources also need duckdb, unzip and iconv; resolving territorial codes at a date needs the opensituas CLI; querying published notices needs the anac-pl-pp-cli CLI; scripts/cig-fetch.sh needs agent-browser and timeout. OpenCUP API requires OPENCUP_API_CLIENT_ID and OPENCUP_API_CLIENT_SECRET environment variables. OpenCoesione works without credentials; OPEN_COESIONE_USER and OPEN_COESIONE_PWD are optional and raise its rate limit.
 license: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International)
 metadata:
-  version: "0.17"
-  updated: "2026-09-19"
+  version: "0.18"
+  updated: "2026-12-12"
   author: "Andrea Borruso <aborruso@gmail.com>"
   tags: [api, open-data, procurement, cup, cig, italy, public-works]
 ---
@@ -78,8 +78,16 @@ User has a CIG — branch on WHAT YOU NEED, not on the code shape
   │    └─ ANAC lifecycle datasets → anac-lifecycle.md
   ├─ Full procedure: lots, parties, roles, contracts? → ANAC OCDS bulk
   └─ The published NOTICE itself — deadlines, tender documents, corrections?
-       ├─ from 2024 on → ANAC PVL via `anac-pl` (live, searchable by CIG)
+       ├─ from 2024 on → ANAC PVL via `anac-pl-pp-cli` (live, searchable by CIG)
        └─ up to 2023   → SCP-MIT API (empty from 2024 on)
+
+User has a SUPPLIER's codice fiscale and wants all its contracts
+  ├─ notices from 2024 on, live → ANAC PVL `affidamenti`, keep rows whose
+  │    `cf_aggiudicatario` matches (anac-pvl.md). Sorted by relevance:
+  │    the list is complete only after the last page
+  └─ every year, awards + amounts → ANAC `aggiudicatari` filtered on
+       `codice_fiscale`, joined to `aggiudicazioni` (anac-lifecycle.md)
+  ⚠ the two do not overlap fully: not every award has a PVL notice
 ```
 
 > **The `Z` prefix no longer identifies below-threshold CIGs.** It was the convention
@@ -290,11 +298,14 @@ And none of these silent failure modes is left unchecked:
 | OpenCUP returns **HTTP 200 with an empty body**, `jq` errors out | The CUP is not published — the API does not 404 | Test `[[ -s file ]]` before parsing |
 | A well-formed CUP does not resolve in OpenCUP | It may be a **superseded code** — projects get merged and re-registered | Search the documents for `già <CUP>`; the tenders stay in ANAC under the old code |
 | `soggettotitolare/{codice}` returns an empty body | you passed the P.IVA — the endpoint answers to the **codice fiscale** only, and returns 0 bytes rather than an error | Retry with the CF |
+| A well-formed CUP resolves nowhere | it may be revoked, or superseded by a merger or split | Check `Revocati_Cancellati_Csv_.zip` (the only place revoked codes are published), then scan `CUP_IN_RELAZIONE` on the mirror for the successor — the API exposes neither |
 | `soggettotitolare` returns only 10 records | pagination is undocumented but works: `?itemsPerPage=N&numeropagina=P`, up to 10.000 per page | Under the cap, one call with `itemsPerPage=totcount` |
 | `soggettotitolare` answers `totcount: 10000` for a huge entity | `totcount` saturates at 10.000, and the biggest titolari hold far more; `numpages` is computed on the saturated count, so looping it stops early | Read it as «≥ 10.000»; count in the mirror. Several passes at different `itemsPerPage` values, deduplicated by `CUP`, do get past the cap |
+| One titolare in OpenCUP holds half a million CUP | `soggetto privato` is a generic label, not a body: it fills **both** `SOGGETTO_TITOLARE` and `PIVA_CODFISCALE_SOG_TITOLARE`, so a join on the CF collapses every private project into one node (519.470 CUP on the mirror, 2026-10-19) | Exclude it from per-titolare rankings and joins, or report it as a separate bucket |
 | Empty results on OpenBDAP | CUP not in MOP dataset | Project may not have financial monitoring data |
 | Exactly 50 rows returned | No `$top` passed — silent truncation | Always set `$top` explicitly. `openbdap-pp-cli righe` keeps the same default but says so: `meta.nota` carries the real total |
 | An ANAC dataset looks implausibly small | You pulled a monthly increment, not the full dump | Get `{dataset}_csv.zip` (no date prefix), then apply increments |
+| The top "CUP" in ANAC `cup` has ~2 million CIGs | `ND` means **no CUP declared**, not a project: 27% of the rows (1.951.844 of 7.228.216, dump of 2026-10-13). `000000000000000` is a second placeholder that passes a 15-character check, and free text (`NON APPLICABILE`, `NO`, `-`) appears too | Keep only `regexp_full_match(CUP, '[A-Z0-9]{15}') AND CUP <> '000000000000000'` before counting, ranking or joining |
 | Row counts in `*_logCsv.csv` look inflated | The log mixes CSV, JSON and TTL rows | Filter on the format column before reading counts |
 | CSV dump returns **HTTP 200** and a tiny body `{"error": … "Attachment not found"}` | Used the OData resource id on the dump endpoint | Use the **package id** for `/datastore/dump/`; checking the status code is not enough, check `success` |
 | OData returns HTTP 500 with an empty body | Used the package id on the OData endpoint | Use the **XML resource id** + `@rgs` |

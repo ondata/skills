@@ -1,5 +1,13 @@
 # LOG
 
+## 2026-12-12
+
+- `cup-cig` 0.18: the PVL CLI is `anac-pl-pp-cli`, not `anac-pl`; every command in `anac-pvl.md` re-run under the right name. New supplier branch in the decision tree, prompted by aborruso/anac-pl-pp-cli#43: PVL `affidamenti` filtered on `cf_aggiudicatario` (free-text search sorts by relevance and also matches other CFs), and ANAC `aggiudicatari` by `codice_fiscale`, read from the 800 MB dump streamed through `curl | funzip | duckdb` with nothing written but the result. The 2026-10 work below re-verified before shipping: OpenCUP Basic Auth and headers byte-identical, the `CUP_IN_RELAZIONE` recipe, the `soggetto privato` and ANAC `ND` placeholders (still 26% of the 2026-12-03 `cup` dump)
+
+## 2026-10-19
+
+- `cup-cig`: two new Common Errors, both measured. In ANAC `cup` (dump of 2026-10-13) `ND` is "no CUP declared" on 27% of the rows, plus a `000000000000000` placeholder (27.478 rows) that passes a 15-character check and some free text; the documented filter keeps 5.245.619 rows. In OpenCUP `soggetto privato` fills both the titolare name and its CF (519.470 CUP on the mirror), so a CF join collapses every private project into one node. Prompted by teamdigitale/dati-semantic-OpenCUP-LD, which filters the same values; its other sources (SCP-MIT CSV frozen since 2025-05, PA Digitale 2026 largely covered by ReGiS) were left out
+
 ## 2026-09-21
 
 - `difensore-civico-ti-scrivo`: new Category I, geo-blocking (PA sites unreachable from abroad via IP-geolocation restrictions), with the supporting norms in `references/normativa.md` (CAD art. 9 and art. 53, D.Lgs. 36/2006 art. 8); trigger description updated

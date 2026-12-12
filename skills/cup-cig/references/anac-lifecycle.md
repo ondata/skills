@@ -52,6 +52,24 @@ duckdb -c "
   WHERE a.cig = 'B972725FF4';"
 ```
 
+### All the awards of one supplier, by codice fiscale
+
+`aggiudicatari` is the only place to start from the winner rather than from the CIG.
+`codice_fiscale` holds the winner's code, so a company is found by its P.IVA; join
+`aggiudicazioni` for date and amount. The full `aggiudicatari` dump is an 800 MB zip:
+DuckDB can read it **streamed from `curl`**, with nothing written to disk (`funzip` extracts
+the single CSV in the archive):
+
+```bash
+curl -s https://dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem/aggiudicatari_csv.zip | funzip | duckdb -c "COPY (SELECT * FROM read_csv('/dev/stdin', delim=';', all_varchar=true) WHERE codice_fiscale = '02066400405') TO 'aggiudicatari_02066400405.csv';"
+```
+
+Verified 2026-12-12: 5.437.334 rows scanned in 47 seconds, 2.961 awards for that company,
+and only the result written to disk. Then join the filtered rows to `aggiudicazioni` on `cig` **and**
+`id_aggiudicazione` (see the note below) for `data_aggiudicazione_definitiva`,
+`importo_aggiudicazione` and `ribasso_aggiudicazione`. Remember that the dumps lag: the
+newest awards are in the monthly increments.
+
 > **A CIG can carry several awards.** `id_aggiudicazione` distinguishes them, and every
 > lifecycle dataset repeats it: join on `cig` **and** `id_aggiudicazione` when you need
 > per-award figures, or sums will mix distinct awards of the same tender.

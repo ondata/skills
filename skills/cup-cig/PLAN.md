@@ -72,7 +72,7 @@ curl -s "https://api.sogei.it/rgs/opencup/o/extServiceApi/v1/opendataes/cup/{CUP
   -u "$OPENCUP_API_CLIENT_ID:$OPENCUP_API_CLIENT_SECRET"
 ```
 
-> Note: passing credentials as `x-ibm-client-id`/`x-ibm-client-secret` headers returns 401.
+> Note: both work. Basic Auth and the `x-ibm-client-id`/`x-ibm-client-secret` headers return the identical response (re-tested 2026-10-10); an earlier 401 with the headers was not reproducible.
 > IBM API Connect gateway requires Basic Auth here.
 
 Supports also query by VAT: `/soggettotitolare/{VAT}`

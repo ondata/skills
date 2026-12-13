@@ -69,12 +69,34 @@ drafting.
 - Accessibility complaints (L. 4/2004, Funzione B) sent here are not processed by the DCD;
   the user loses time and may miss the correct channel. Remedy: redirect immediately (see
   *Scope and constraints*).
+- Unanswered or refused FOIA (accesso civico semplice or generalizzato, art. 5 D.Lgs. 33/2013)
+  is a transparency matter, not a digitalization one: the DCD does not handle it. The remedies
+  are a *richiesta di riesame* to the entity's RPCT (Responsabile della prevenzione della
+  corruzione e della trasparenza), who decides within 20 days (art. 5 co. 7), then an appeal to
+  the TAR under art. 116 c.p.a. For regional and local entities, a *ricorso* to the territorial
+  difensore civico is also available (art. 5 co. 8). Remedy: send the user down that path. A
+  DCD complaint fits only when the problem is the *availability* of the data — format, open
+  data, reuse, a dataset not published or not updated — and then it must be framed that way,
+  not as a missing FOIA reply.
 
 **Premature complaint — DCD unlikely to proceed**
 - Art. 5 D.Lgs. 36/2006 (unanswered reuse request): the DCD expects evidence that the user
   already sent a formal reuse request to the PA and received no response or a refusal. Without
   this prior step the complaint will likely be archived as premature. Remedy: ask Group C before
   drafting; if no prior request exists, advise the user to send it first.
+- Weak prior reuse request: for reuse, the limit is in the statute: art. 6 co. 2 D.Lgs.
+  36/2006 exempts the PA from creating or adapting documents and from extracts that take
+  disproportionate effort. A reuse request is also judged on its original wording: TAR Lazio,
+  Sez. I, n. 23877/2025 held that clarifications added later in court do not count, and that
+  an unclear request cannot be blamed on the PA. For FOIA and documentary access, case law
+  adds refusals of generic, massive or burdensome requests (Cons. Stato, Ad. Plen., n.
+  10/2020; Sez. IV, n. 9470/2024, which treats abuse as a limit common to every kind of
+  access); no ruling applying those categories to a reuse request has been found, but expect
+  a PA to try. A complaint built on a weak request is weak, and the PA's silence or refusal
+  may look justified. Remedy: before drafting, check that the prior request
+  named specific data, set a time frame and asked for data the PA already holds; if not,
+  advise sending a well-formed request first (see Category E in
+  `references/categorie-violazioni.md`).
 - Prior DCD *segnalazione* unresolved: if the user already filed for the same PA and received a
   protocol number but no outcome, the new complaint must reference that number explicitly;
   otherwise the DCD may treat it as a duplicate and archive it.
@@ -105,8 +127,36 @@ once. Start with the first two groups; add the rest once you understand the case
 
 **Group C — Prior requests** (ask if categories E or F seem relevant)
 - Has the user already sent a reuse request (art. 5 D.Lgs. 36/2006) or FOIA to this PA?
-  If yes: date sent, delivery proof available?
+  If yes: date sent, delivery proof available? Which of the two was it? A FOIA alone does not
+  open the DCD channel (see *Wrong channel*).
+- What exactly did the request ask for: which data, which period, and does the PA already hold
+  them as files or would it have to extract or compute them? Did the PA reply, and if it
+  refused, on what grounds? (See *Weak prior reuse request* and Category E.)
+- Was the same request sent to many PAs at once? Identical requests sent "a tappeto" can be
+  refused as *richieste massive plurime* (Cons. Stato, Sez. III, n. 7973/2025), especially
+  when the data need heavy processing. Stating the public-interest purpose, tailoring each
+  request and staggering the sending weaken that objection.
 - Was there a previous DCD *segnalazione* about this PA? If yes: date, protocol number.
+
+**Reuse request or FOIA — which to send first.** If the user has not written to the PA yet,
+help them pick the instrument, because the two cover different things:
+- *Reuse request* (art. 5 D.Lgs. 36/2006): fits data the PA already holds as documents or
+  files. The PA is not obliged to create new documents, to adapt existing ones, or to provide
+  extracts when that takes more than simple handling (art. 6 co. 2), nor to keep producing a
+  document in a given format (art. 6 co. 3). It is the request that opens the DCD channel
+  (Category E).
+- *FOIA, accesso civico generalizzato* (art. 5 co. 2 D.Lgs. 33/2013): also covers
+  *information* the PA holds even when it is not already set out in a document (Cons. Stato,
+  Sez. III, nn. 7973 and 7983/2025, stated as a principle in the reasoning). Querying,
+  filtering and exporting data from the PA's databases is an ordinary operation, not a
+  forbidden "rielaborazione" (TAR Calabria, Sez. II, n. 2140/2026, against the Ministry of the
+  Interior). It still meets the burdensomeness limit, and its remedies are RPCT and TAR, not
+  the DCD.
+- *Accesso civico semplice* (art. 5 co. 1 D.Lgs. 33/2013): for data the PA is obliged to
+  publish and has not. If granted, the PA must publish them and send the link.
+
+When the data exist as files, prefer the reuse request; when they would need to be extracted
+or put together, the FOIA is usually the stronger route.
 
 **Group D — Optional details**
 - Attachments to mention (files the user has: PEC receipts, screenshots, prior

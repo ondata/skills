@@ -185,6 +185,17 @@ URL: <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2
 > dall'articolo 2, lettere c-bis) e c-ter) [formati aperti e leggibili meccanicamente], nel
 > rispetto delle regole tecniche di cui all'articolo 12."
 
+> **Co. 2** — "Le pubbliche amministrazioni e gli organismi di diritto pubblico non hanno
+> l'obbligo di adeguare i documenti o di crearne nuovi per soddisfare la richiesta, né
+> l'obbligo di fornire estratti di documenti se ciò comporta difficoltà sproporzionate, che
+> implicano attività eccedenti la semplice manipolazione. Le pubbliche amministrazioni e gli
+> organismi di diritto pubblico provvedono ai sensi del periodo precedente con provvedimento
+> motivato."
+
+> **Co. 3** — "Le pubbliche amministrazioni e gli organismi di diritto pubblico non hanno
+> l'obbligo di continuare a produrre e a conservare in uno specifico formato i documenti per
+> permetterne il riutilizzo."
+
 > **Co. 4** — "Le pubbliche amministrazioni [...] producono e rendono disponibili i documenti
 > [...] secondo il principio dell'apertura fin dalla progettazione e per impostazione
 > predefinita."
@@ -346,6 +357,153 @@ URL testo integrale: <https://eur-lex.europa.eu/eli/reg_impl/2023/138/oj>
 > la sua entrata in vigore."
 
 Calcolo: pubblicato 20 gen 2023 → in vigore 9 feb 2023 → **applicabile dal 9 giugno 2024**.
+
+---
+
+## D.Lgs. 14 marzo 2013, n. 33 — Accesso civico (FOIA)
+
+Not a DCD matter: cited here so the skill can tell a FOIA case from a reuse case and send the
+user to the right remedy.
+
+### Art. 5 — Accesso civico a dati e documenti
+
+> **Co. 1** — "L'obbligo previsto dalla normativa vigente in capo alle pubbliche
+> amministrazioni di pubblicare documenti, informazioni o dati comporta il diritto di
+> chiunque di richiedere i medesimi, nei casi in cui sia stata omessa la loro pubblicazione."
+
+> **Co. 2** — "[...] chiunque ha diritto di accedere ai dati e ai documenti detenuti dalle
+> pubbliche amministrazioni, ulteriori rispetto a quelli oggetto di pubblicazione ai sensi
+> del presente decreto, nel rispetto dei limiti relativi alla tutela di interessi
+> giuridicamente rilevanti secondo quanto previsto dall'articolo 5-bis."
+
+> **Co. 6** — "Il procedimento di accesso civico deve concludersi con provvedimento espresso
+> e motivato nel termine di trenta giorni dalla presentazione dell'istanza [...]"
+
+> **Co. 7** — "Nei casi di diniego totale o parziale dell'accesso o di mancata risposta entro
+> il termine indicato al comma 6, il richiedente può presentare richiesta di riesame al
+> responsabile della prevenzione della corruzione e della trasparenza [...], che decide con
+> provvedimento motivato, entro il termine di venti giorni. [...] Avverso la decisione
+> dell'amministrazione competente o, in caso di richiesta di riesame, avverso quella del
+> responsabile della prevenzione della corruzione e della trasparenza, il richiedente può
+> proporre ricorso al Tribunale amministrativo regionale ai sensi dell'articolo 116 del
+> Codice del processo amministrativo [...]."
+
+URL: <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2013-03-14;33~art5>
+
+---
+
+## Case law — limits on access requests
+
+These rulings concern documentary access (L. 241/1990), FOIA (D.Lgs. 33/2013) and
+environmental access (D.Lgs. 195/2005), not reuse requests directly. They matter because a
+PA can raise the same objections against a reuse request, and because the prior request is
+the basis of a Category E complaint. Read the full text before quoting; the URLs below point
+to the official text on the administrative justice portal where available.
+
+### Cons. Stato, Adunanza Plenaria, 2 aprile 2020, n. 10
+
+- An access request formulated generically must be examined also as a FOIA request, unless
+  the requester expressly limited it to documentary access (principle a).
+- Lists the requests a PA may and must refuse: "richieste manifestamente onerose o
+  sproporzionate e, cioè, tali da comportare un carico irragionevole di lavoro idoneo a
+  interferire con il buon andamento della pubblica amministrazione; richieste massive uniche
+  [...], contenenti un numero cospicuo di dati o di documenti, o richieste massive plurime,
+  che pervengono in un arco temporale limitato e da parte dello stesso richiedente o da parte
+  di più richiedenti ma comunque riconducibili ad uno stesso centro di interessi; richieste
+  vessatorie o pretestuose, dettate dal solo intento emulativo, da valutarsi ovviamente in
+  base a parametri oggettivi" (par. 36.6, as quoted in Sez. IV n. 9470/2024).
+
+URL: <https://dait.interno.gov.it/giurisprudenza/102741>
+
+### Cons. Stato, Sez. IV, 25 novembre 2024, n. 9470
+
+- A request for whole categories of documents, with no number and no time frame, from a
+  competitor with an economic interest, is "massiva" and an abuse of right; refusal upheld.
+- Abuse of right is a general limit on every kind of access — documentary, FOIA and
+  environmental — not a rule specific to FOIA.
+
+URL: <https://mdp.giustizia-amministrativa.it/visualizzah2/?nodeRef=&nomeFile=202409470_11.html&nrg=202403815&schema=cds&subDir=Provvedimenti>
+
+### Cons. Stato, Sez. III, 10 ottobre 2025, n. 7973 (and its twin n. 7983)
+
+- FOIA covers *information* the PA holds, not only pre-existing documents: "il distinguo
+  [...] tra 'dato' e 'informazione', sostenendo che sarebbe accessibile solo il primo a
+  condizione che esso sia già depositato in un documento preesistente, non può essere
+  condivisa", described as the "unanime indirizzo interpretativo" of the Consiglio di Stato.
+  Caveat: this is a principle stated in the reasoning; on that point the appeal ground was
+  then declared inadmissible, because it did not challenge another autonomous ground of the
+  TAR ruling. The twin ruling n. 7983/2025 (same day, same panel, same requester) says the
+  same while reviewing TAR Lazio n. 18390/2024.
+- The same request sent "a tappeto" to many laboratories, requiring the processing,
+  summarizing and anonymizing of multi-year data, and driven by a private interest, is a
+  *richiesta massiva plurima*; refusal upheld. The burden was established through a
+  court-ordered inquiry, not assumed.
+
+URL: <https://mdp.giustizia-amministrativa.it/visualizzah2/?nodeRef=&nomeFile=202507973_11.html&nrg=202500889&schema=cds&subDir=Provvedimenti>
+
+URL (n. 7983): <https://mdp.giustizia-amministrativa.it/visualizzah2/?nodeRef=&schema=cds&nrg=202408788&nomeFile=202507983_11.html&subDir=Provvedimenti>
+
+### TAR Calabria, Catanzaro, Sez. II, 9 novembre 2026, n. 2140 — extraction from databases
+
+- FOIA against the Ministry of the Interior on data in a case-management database
+  (Vestanet/SUA). When information is held in databases, "la semplice attività di
+  consultazione, estrazione, filtraggio o selezione massiva mediante l'uso delle ordinarie
+  funzionalità dei sistemi informativi (es. esportazione in formati tabellari open data) non
+  costituisce una 'rielaborazione vietata'".
+- Case identifiers are "una sequenza alfanumerica meramente gestionale ed astratta": without
+  names they identify no one; personal data in the export are handled by blacking out columns
+  (partial access, art. 5-bis co. 4 D.Lgs. 33/2013). Release of the identifier list ordered.
+- Refused only the average processing time, which required comparing dates across thousands
+  of files: extraction yes, new calculations no.
+
+URL: <https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_cz&nrg=202600332&nomeFile=202602140_01.pdf&subDir=Provvedimenti>
+
+### TAR Campania, Napoli, Sez. VI, 9 maggio 2019, n. 2486 — cooperative dialogue
+
+- A FOIA refusal on the ground that the request is "massive" was annulled: the PA had only
+  cited case law on massive requests, without showing how many documents were involved.
+- The burden of the workload must be proven, not asserted: the good functioning of the PA
+  "non può essere genericamente affermata bensì adeguatamente dimostrata da parte
+  dell'amministrazione che nega l'accesso".
+- Before refusing a burdensome request, the PA must open a "dialogo cooperativo" with the
+  requester, to narrow the request together: "prima di decidere sulla domanda, dovrebbe
+  contattare il richiedente e assisterlo nel tentativo di ridefinire l'oggetto della
+  richiesta entro limiti compatibili con i principi di buon andamento e di proporzionalità"
+  (quoting Circolare Funzione Pubblica n. 2/2017; also ANAC Delibera n. 1309/2016, par. 4.2).
+- Outcome: the PA had to reopen the procedure, with a dialogue phase if needed.
+- Decided on FOIA, before Ad. Plen. n. 10/2020, and consistent with it ("da valutarsi
+  ovviamente in base a parametri oggettivi"). Not applied to reuse requests.
+
+URL: <https://mdp.giustizia-amministrativa.it/visualizzah2/?nodeRef=&schema=tar_na&nrg=201803570&nomeFile=201902486_01.html&subDir=Provvedimenti>
+
+### TAR Lazio, Sez. I, 29 dicembre 2025, n. 23877 — wording of a reuse request
+
+- A reuse request (art. 5 D.Lgs. 36/2006) is assessed on its original content: "alcuna
+  rilevanza possono avere le precisazioni postume operate dalla ricorrente nel corso del
+  giudizio, piuttosto dovendosi avere riguardo al contenuto oggettivo della domanda
+  presentata"; the request's "opacità esplicativa [...] non può essere affatto imputata
+  all'Amministrazione".
+- Same requester and same request as Cons. Stato n. 2818/2025, after the Ministry decided.
+- Distinguishes reuse (economic exploitation of public information) from transparency
+  (democratic control under D.Lgs. 33/2013): "profili non coincidenti nè, tantomeno,
+  sovrapponibili".
+- Searching the administrative justice portal (December 2026) found no ruling that applies
+  the "massive" or "abuse of right" categories of Ad. Plen. n. 10/2020 to a reuse request.
+
+URL: <https://mdp.giustizia-amministrativa.it/visualizzah2/?nodeRef=&schema=tar_rm&nrg=202414138&nomeFile=202523877_01.html&subDir=Provvedimenti>
+
+### Cons. Stato, Sez. III, 2 aprile 2025, n. 2818 — silence on a reuse request
+
+- The reuse procedure (art. 5 D.Lgs. 36/2006) must end with an express decision: "il
+  procedimento per autorizzare il riutilizzo di documenti pubblici debba concludersi con un
+  provvedimento espresso". The PA's silence is inaction, not an implied refusal, and the
+  remedy is the TAR action under art. 117 c.p.a.
+- The reference in art. 5 co. 5 to the remedies of art. 25 L. 241/1990 covers an express
+  denial only: it "non riguarda, però, la formazione del silenzio rigetto".
+- Applied by the Commissione per l'accesso in decision n. 3110 of 31 March 2026, which
+  declared itself not competent on a silence case.
+
+URL: <https://mdp.giustizia-amministrativa.it/visualizzah2/?nodeRef=&schema=cds&nrg=202408913&nomeFile=202502818_11.html&subDir=Provvedimenti>
 
 ---
 

@@ -19,6 +19,8 @@ article (or other norm) directly — do not force-fit it into the nearest catego
 | Data published but with a restrictive or missing license | **D** |
 | Data completely absent from the catalog | **G** |
 | Formal reuse request sent and unanswered past 30 days | **E** (requires delivery proof) |
+| Formal reuse request refused with a motivated denial (e.g. "too burdensome", "we would have to create the document") | **E**, *motivated refusal* variant — but see the remedies there |
+| FOIA (accesso civico, D.Lgs. 33/2013) unanswered or refused | **Not the DCD** — riesame to the RPCT, then TAR (see *Wrong channel* in SKILL.md) |
 | Prior DCD complaint unacted on | **F** (requires prior protocol number) |
 | Entity's data in the IPA registry is outdated, wrong, or never verified (wrong/missing PEC or email, dead domain) | **H** |
 | Site/service blocks access by geographic origin of the IP (e.g. unreachable from abroad) | **I** |
@@ -235,6 +237,27 @@ not provided the data, and not issued a motivated refusal.
   Regolamento (carenza di elementi informativi). If receipts are unavailable, advise resending
   the request via PEC and waiting out the 30-day deadline before filing.
 - Request sent via ordinary email, not PEC: produces no legal delivery proof; same consequence.
+- Generic or massive request: categories of documents with no number, no time frame, or a
+  large volume of data. Case law treats these as grounds for a legitimate refusal (Cons.
+  Stato, Ad. Plen., n. 10/2020: "richieste manifestamente onerose o sproporzionate",
+  "richieste massive uniche [...] o richieste massive plurime"; Sez. IV, n. 9470/2024, where
+  a request for whole categories of documents with no time frame was held an abuse of
+  right). These rulings concern documentary access and FOIA; Sez. IV n. 9470/2024 frames
+  abuse as a general limit on every kind of access, so expect a PA to raise it against a
+  reuse request too, although no ruling applying these categories to reuse has been found
+  (searched December 2026). For reuse, the request is judged on its original wording: TAR
+  Lazio, Sez. I, n. 23877/2025 disregarded clarifications made only in court and held the
+  request's "opacità esplicativa" against the requester. Remedy: if the prior request was
+  generic or unclear, advise a new, narrow one (named dataset, period, format) before filing.
+- Request for data the PA would have to build: art. 6 co. 2 D.Lgs. 36/2006 exempts the PA
+  from creating or adapting documents and from extracts that take more than simple handling.
+  If the data do not exist as a file, the silence is weaker ground; consider a FOIA instead
+  (see *Reuse request or FOIA* in SKILL.md).
+- Same request sent to many PAs at once: Cons. Stato, Sez. III, n. 7973/2025 upheld refusals
+  of an identical request sent "a tappeto" to many laboratories, combined with heavy data
+  processing and a private interest. One complaint per PA is still right for the DCD, but
+  the facts section should show that the request to *this* PA was specific and proportionate,
+  and state its public-interest purpose.
 
 **Articles to cite:** D.Lgs. 36/2006 art. 5 co. 1, 3; CAD art. 17 co. 1-quater.
 
@@ -264,6 +287,64 @@ protocollo [N.], senza che [ENTE] abbia posto rimedio alla situazione.]
 del [DATA], rendendo disponibili i dati richiesti in formato aperto con licenza aperta,
 ovvero adottando un provvedimento espresso e motivato di diniego con indicazione dei mezzi
 di tutela, ai sensi dell'art. 5, commi 1 e 3, del D.Lgs. 36/2006."
+
+### Variant — motivated refusal
+
+**When:** The PA answered the reuse request with an express denial, typically citing the
+burden of the request, its massive character, or the need to create or adapt documents
+(art. 6 co. 2 D.Lgs. 36/2006).
+
+**Tell the user first — remedies differ from the silence case:**
+- Against an express denial, the remedies are those of art. 25 co. 4-5 L. 241/1990, as
+  referred to by art. 5 co. 5 D.Lgs. 36/2006: appeal to the TAR, or a request for review to
+  the territorial difensore civico (regional and local entities) or to the Commissione per
+  l'accesso (State administrations), within 30 days. The denial must state these remedies.
+- Against *silence*, by contrast, the remedy is the TAR action against inaction (art. 117
+  c.p.a.), not the Commissione per l'accesso: Cons. Stato, Sez. III, n. 2818/2025, as applied by the
+  Commissione per l'accesso in decision n. 3110 of 31 March 2026, which declared itself not
+  competent on a silence case.
+- A DCD complaint can run alongside, but it does not annul the denial. It fits when the
+  refusal also exposes a digitalization breach — for example, data the PA should already
+  publish in open format (Categories A, D, G) — and should be framed on that breach.
+
+**Assess the refusal before drafting:**
+- Burdensomeness must be shown on objective grounds (Ad. Plen. n. 10/2020: "da valutarsi
+  ovviamente in base a parametri oggettivi"). In Sez. III n. 7973/2025 the refusal held
+  because a court-ordered inquiry showed the data needed processing, summarizing,
+  anonymizing and organizing. A refusal that only repeats a formula ("richiesta onerosa",
+  "massiva") without saying what work is needed is open to challenge.
+- Did the PA try to narrow the request with the requester before refusing? For FOIA, TAR
+  Campania, Sez. VI, n. 2486/2019 annulled a "massive request" refusal that showed no volume
+  of documents and skipped the "dialogo cooperativo" recommended by Circolare Funzione
+  Pubblica n. 2/2017. That ruling concerns FOIA, not reuse, so cite it as an argument by
+  analogy, not as binding on reuse.
+- "We would have to create the document" holds under art. 6 co. 2 D.Lgs. 36/2006 only if the
+  data really do not exist as a file or export. If the PA already publishes or holds them in
+  a dataset, a database export or a periodic report, say so with evidence.
+
+**Adaptable legal language (Italian):**
+
+```
+In data [DATA], il/la segnalante ha presentato formale richiesta di riutilizzo dei dati
+ai sensi dell'art. 5 del D.Lgs. 36/2006, chiedendo [OGGETTO, PERIODO, FORMATO].
+
+Con nota del [DATA], [ENTE] ha negato il riutilizzo motivando [SINTESI DELLA MOTIVAZIONE].
+
+Tale motivazione non appare sufficiente, in quanto [SCEGLIERE:
+- non indica in base a quali elementi oggettivi la richiesta comporterebbe un carico di
+  lavoro sproporzionato, limitandosi a una formula generica;
+- i dati richiesti risultano già detenuti da [ENTE] in forma strutturata, come dimostra
+  [EVIDENZA: dataset, esportazione, report, pubblicazione], e non richiedono la creazione
+  di nuovi documenti ai sensi dell'art. 6, comma 2, del D.Lgs. 36/2006].
+
+[IF APPLICABLE: Si evidenzia inoltre che i dati in questione rientrano tra quelli che
+[ENTE] è tenuto a rendere disponibili in formato aperto ai sensi di [NORMA], circostanza
+che configura una violazione autonoma della disciplina sulla digitalizzazione.]
+```
+
+**Remedy to request:** "inviti [ENTE] a riesaminare la richiesta del [DATA] e a rendere
+disponibili i dati in formato aperto, ovvero a motivare il diniego con elementi oggettivi
+ai sensi dell'art. 5, comma 3, e dell'art. 6, comma 2, del D.Lgs. 36/2006."
 
 ---
 

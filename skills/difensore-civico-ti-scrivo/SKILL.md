@@ -135,7 +135,10 @@ once. Start with the first two groups; add the rest once you understand the case
 - Was the same request sent to many PAs at once? Identical requests sent "a tappeto" can be
   refused as *richieste massive plurime* (Cons. Stato, Sez. III, n. 7973/2025), especially
   when the data need heavy processing. Stating the public-interest purpose, tailoring each
-  request and staggering the sending weaken that objection.
+  request and staggering the sending weaken that objection. The count covers more than one
+  requester: Ad. Plen. n. 10/2020 includes requests from different requesters "riconducibili
+  ad uno stesso centro di interessi", so associations running a joint campaign should be
+  treated as one sender when spacing requests to the same PA.
 - Was there a previous DCD *segnalazione* about this PA? If yes: date, protocol number.
 
 **Reuse request or FOIA — which to send first.** If the user has not written to the PA yet,
@@ -157,6 +160,23 @@ help them pick the instrument, because the two cover different things:
 
 When the data exist as files, prefer the reuse request; when they would need to be extracted
 or put together, the FOIA is usually the stronger route.
+
+**Make the request show that it is specific and not burdensome.** Whichever instrument the user
+picks, suggest a paragraph that answers the "massive" and "burdensome" objections before the PA
+raises them. Circolare Funzione Pubblica n. 2/2017, § 7 lett. d, asks the PA to contact the
+requester to narrow the request before refusing it as unreasonable; the paragraph asks for
+exactly that. Adapt the bracketed parts and keep it in Italian:
+
+```text
+Richiesta determinata e non onerosa. La presente richiesta riguarda [numero] documenti o dati individuati con precisione ([elenco]), relativi al periodo dal [data] al [data]. Non chiede elaborazioni, aggregazioni, conteggi né la formazione di documenti nuovi, ma l'ostensione di quanto già detenuto, nel formato in cui è conservato, salvo l'eventuale oscuramento di dati personali. Se i documenti sono già pubblicati, è sufficiente indicarne il collegamento. Qualora l'Amministrazione ritenesse la richiesta onerosa, si chiede di essere contattati per ridefinirne l'oggetto, come previsto dalla Circolare n. 2/2017 del Ministro per la semplificazione e la pubblica amministrazione, § 7, lett. d.
+```
+
+For a reuse request, replace "l'ostensione" with "la messa a disposizione per il riutilizzo" and
+drop the reference to the Circolare, which concerns FOIA. When the data must be extracted from
+a database, say that the request is for a selection of fields already recorded, not for new
+calculations (TAR Calabria, Sez. II, n. 2140/2026). Being digital does not by itself make a
+large request light: Cons. Stato, Sez. VI, n. 9389/2024 held some 15,000 documents
+burdensome even though digital, because each had to be checked and redacted.
 
 **Group D — Optional details**
 - Attachments to mention (files the user has: PEC receipts, screenshots, prior

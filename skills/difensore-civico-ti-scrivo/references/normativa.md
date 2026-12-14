@@ -411,9 +411,9 @@ to the official text on the administrative justice portal where available.
   che pervengono in un arco temporale limitato e da parte dello stesso richiedente o da parte
   di più richiedenti ma comunque riconducibili ad uno stesso centro di interessi; richieste
   vessatorie o pretestuose, dettate dal solo intento emulativo, da valutarsi ovviamente in
-  base a parametri oggettivi" (par. 36.6, as quoted in Sez. IV n. 9470/2024).
+  base a parametri oggettivi" (par. 36.6, read from the full text).
 
-URL: <https://dait.interno.gov.it/giurisprudenza/102741>
+URL: <https://mdp.giustizia-amministrativa.it/visualizzah2/?nodeRef=&schema=cds&nrg=201904009&nomeFile=202000010_11.html&subDir=Provvedimenti>
 
 ### Cons. Stato, Sez. IV, 25 novembre 2024, n. 9470
 
@@ -442,6 +442,21 @@ URL: <https://mdp.giustizia-amministrativa.it/visualizzah2/?nodeRef=&nomeFile=20
 URL: <https://mdp.giustizia-amministrativa.it/visualizzah2/?nodeRef=&nomeFile=202507973_11.html&nrg=202500889&schema=cds&subDir=Provvedimenti>
 
 URL (n. 7983): <https://mdp.giustizia-amministrativa.it/visualizzah2/?nodeRef=&schema=cds&nrg=202408788&nomeFile=202507983_11.html&subDir=Provvedimenti>
+
+### Cons. Stato, Sez. VI, 22 novembre 2024, n. 9389 — digital is not light
+
+- A request for some 15,000 documents (all applications to a funding call, with attachments
+  and evaluations) was manifestly burdensome: "il fatto che siano documenti digitali non rende
+  sostanzialmente più facile la gestione", since each file still has to be examined and
+  redacted (par. 23-24). The court also quotes the Ad. Plen. n. 10/2020 list, including
+  requests from several requesters "riconducibili ad uno stesso centro di interessi".
+- Partial grant: the PA should have granted access to the narrower set (the 39 funded
+  projects), using its power to limit access under art. 25 L. 241/1990 (par. 27-28).
+- Caveat: a mixed request (art. 5 co. 1 D.Lgs. 33/2013 and, in the alternative, L.
+  241/1990) by a participant ranked 225th of 310 in the call; the reasoning draws on
+  documentary access.
+
+URL: <https://mdp.giustizia-amministrativa.it/visualizzah2/?nodeRef=&schema=cds&nrg=202406436&nomeFile=202409389_11.html&subDir=Provvedimenti>
 
 ### TAR Calabria, Catanzaro, Sez. II, 9 novembre 2026, n. 2140 — extraction from databases
 

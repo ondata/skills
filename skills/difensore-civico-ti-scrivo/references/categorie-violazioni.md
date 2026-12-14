@@ -257,7 +257,14 @@ not provided the data, and not issued a motivated refusal.
   of an identical request sent "a tappeto" to many laboratories, combined with heavy data
   processing and a private interest. One complaint per PA is still right for the DCD, but
   the facts section should show that the request to *this* PA was specific and proportionate,
-  and state its public-interest purpose.
+  and state its public-interest purpose. Requests from several associations working together
+  can count as one "centro di interessi" (Ad. Plen. n. 10/2020).
+- Large digital requests: digital form does not make volume light. Cons. Stato, Sez. VI, n.
+  9389/2024 upheld the refusal of some 15,000 documents with attachments ("il fatto che siano
+  documenti digitali non rende sostanzialmente più facile la gestione"), yet ordered access to
+  the narrow part (the 39 funded projects), because the PA could have granted it in part. A
+  request that names a small, defined set is harder to refuse; see the *Richiesta determinata
+  e non onerosa* paragraph in SKILL.md.
 
 **Articles to cite:** D.Lgs. 36/2006 art. 5 co. 1, 3; CAD art. 17 co. 1-quater.
 

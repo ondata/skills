@@ -1,0 +1,26 @@
+{
+  "overall_pass": true,
+  "score": 75,
+  "checks": [
+    {
+      "id": "process",
+      "pass": true,
+      "notes": "Key check, live lookup of basemap and settings, draft moved to own archive, check script, PNG viewed, no publish, no delete. 2 PATCH calls. One run, variant of test-02 (chart rIj8b). Triggering not measured: the agent was pointed to the repo copy."
+    },
+    {
+      "id": "tooltip",
+      "pass": true,
+      "notes": "Set only by API, then read with a real mouse: Palermo 42,1% \"Sotto il 65%\", Ragusa 72,3% \"Sopra il 65%\"."
+    },
+    {
+      "id": "output",
+      "pass": true,
+      "notes": "Nine Sicilian provinces, yellow to green, unit in the legend, Italian decimals."
+    },
+    {
+      "id": "skill-gaps",
+      "pass": false,
+      "notes": "Export height, cropping a basemap, chart language, legend, pale first color: missing or wrong in the skill, all fixed after the run."
+    }
+  ]
+}

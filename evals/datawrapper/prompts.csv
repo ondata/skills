@@ -1,0 +1,10 @@
+id,should_trigger,prompt
+test-01,true,"Use the $datawrapper skill to make a line chart from sales.csv"
+test-02,true,"Fammi una mappa coropletica delle regioni italiane con Datawrapper, e nel tooltip voglio nome della regione e valore formattato"
+test-03,true,"I have wages of men and women by country and I want to show the gap on Datawrapper. Which chart, and can you build it?"
+test-04,true,"il tooltip della mia mappa datawrapper dice Woops there's an error, id AbCdE, lo sistemi?"
+test-05,true,"La mappa datawrapper viene tutta grigia, i codici sono quelli ISTAT delle regioni"
+test-06,true,"How do I set in Datawrapper, via API, a waterfall chart with totals in a different color?"
+test-07,false,"Make a bar chart of these values with matplotlib"
+test-08,false,"Find a dataset on Italian regions' unemployment on dati.gov.it"
+test-09,false,"Create a Google Sheets chart from this table"

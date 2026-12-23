@@ -1,5 +1,14 @@
 # LOG
 
+## 2026-12-23
+
+- `datawrapper`: rewritten around a guided path (question and data shape, chart type, live lookup, draft, check, look at the image, publish only on request). All 27 official types are listed, and the skill points to Datawrapper's machine-readable docs for everything else. Prompted by Datawrapper documenting every setting of its visualizations in December 2026
+- `datawrapper`: tooltips by API now work and have their own reference. The old text was wrong: `tooltip.fields` is ignored (Datawrapper's own guide still shows it), and one undefined variable breaks the whole tooltip. Column-to-variable rule taken from Datawrapper's public code. Checked with a real mouse on choropleth, symbol map and scatter plot made only by API
+- `datawrapper`: new `scripts/check_chart.py` (read-only, standard library) finds what the API accepts silently: wrong axes, missing columns, undefined tooltip variables, map keys that match no region, numeric keys not declared as text, settings outside the schema
+- `datawrapper`: fixed wrong facts. `d3-bars` is plain bars; donuts are `d3-donuts`; basemaps `usa-states` and `world`/`ISO_A3` replaced; `y-grid` is not a boolean; `colorscale.palette` alone does nothing, `colors` draws the scale; `color-category.map` needs `color-by-column` on bars; locator styles compared on images. PNG export works on drafts, so no publish and no `sleep`
+- `datawrapper`: undocumented `GET /v3/visualizations` lists the axes of each type; new charts land in the token's default team, `organizationId: null` in a PATCH moves them to the own archive
+- `datawrapper`: `references/chart.md` split into data-and-axes, colors, annotations, tooltips; first evals (`evals/datawrapper`), one of nine run by a fresh agent on a map of the Sicilian provinces: right result, five gaps in the skill found and fixed (export height, cropping a basemap, language, legend, pale colors)
+
 ## 2026-12-14
 
 - `difensore-civico-ti-scrivo`: a ready-made Italian paragraph, *Richiesta determinata e non onerosa*, to make a reuse or FOIA request show it is specific and not burdensome, and to ask the PA to make contact before refusing (Circolare Funzione Pubblica n. 2/2017, § 7 lett. d, read from the text). Idea taken from the request model in Hermes Center's legal analysis for "Accesso Civico Online" (v0.6, 14/12/2026). Group C and Category E now say that associations running a joint campaign can count as one "centro di interessi" (Ad. Plen. n. 10/2020). New case-law entry Cons. Stato, Sez. VI, n. 9389/2024 (15,000 digital documents still burdensome; partial grant of the narrow set), read from the official text, with its mixed-request caveat. Ad. Plen. n. 10/2020 now read from the full text (par. 36.6 confirmed) and linked to the official portal instead of a secondary copy

@@ -55,7 +55,7 @@ Trigger: in December 2026 Datawrapper documented every setting of its 27 visuali
 - [x] Colors: `palette` alone does nothing; `color-category.map` needs `color-by-column` on bars; `custom-colors` still works on bars and grouped bars
 - [x] Locator styles: `dw-white` works (undocumented), `dw-gray` equals `dw-light`, `dw-dark` falls back to `dw-light`
 - [x] `dual-axis` and `waterfall`: documented, refused by the API with this account
-- [ ] Test drafts to delete after the user has seen them: zIVib, 7f73T, 0fZPo, AHkkQ (in `ondata`) and the «PROVA SKILL» ones in the personal archive (tnNkY, mgKPo, ZUkR3, zWA07, FHlUC, 38mQE, W73M9, Mg3Pc, OCJjc, hzKqy, RGGLS, 8ifrm, oKFoT, G2ivy, b4Z8n, jIBxn, Qg0It, qxKYN, Vl6uj, IN1Ak, Mijwr, qfCFI). plus rIj8b. Keep online, for Datawrapper: 6MAa7, u8GZB, 9NHNq. AHkkQ: region names added to the data and tooltip fixed
+- [x] 27 «PROVA SKILL» test drafts moved to the Datawrapper trash (2026-12-23, ok from the user; recoverable for about 29 days). Kept online for Datawrapper: 6MAa7, u8GZB, 9NHNq
 
 ## Phase 2 - Rewrite SKILL.md
 - [x] Guided path, all 27 types, live lookup, links to the machine-readable docs → verified: no type missing; loop run from scratch on `d3-dot-plot` and `d3-range-plot`, right at the first try

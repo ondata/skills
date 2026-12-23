@@ -1,0 +1,67 @@
+# Datawrapper - Colors
+
+## Colors per series or category
+
+| Property | Where | Use |
+|---|---|---|
+| `base-color` | most charts | one color for everything |
+| `color-category.map` | charts with series or categories | `{"name": "#hex"}` |
+| `color-by-column` | bars, columns, pies, dots, scatter | must be `true` for the map to work, where the type has it |
+
+```json
+{
+  "metadata": {
+    "visualize": {
+      "color-by-column": true,
+      "color-category": {"map": {"Sud": "#c0392b", "Nord": "#2980b9"}}
+    }
+  }
+}
+```
+
+- On `d3-bars` and `d3-bars-grouped`, `color-category.map` without `color-by-column: true` changes nothing (seen 2026-12-23). `d3-lines`, `d3-area`, `multiple-lines` and `stacked-column-chart` do not have `color-by-column`: the map is enough.
+- The names must match exactly. With several series they are the column headers; with one series they are the values of the column in `axes.colors` (on `d3-bars`, for example, `"axes": {"labels": "Area", "bars": "2025", "colors": "Area"}`).
+- `custom-colors` (`{"name": "#hex"}`) is an older, undocumented form. It still worked on lines, bars and grouped bars on 2026-12-23. Prefer the documented one.
+
+## Color scale of maps
+
+`colorscale` colors regions or symbols by value.
+
+```json
+{
+  "metadata": {
+    "visualize": {
+      "colorscale": {
+        "mode": "discrete",
+        "stops": "quantiles",
+        "stopCount": 5,
+        "palette": 1,
+        "colors": [
+          {"color": "#fcfcbe", "position": 0},
+          {"color": "#e45563", "position": 0.5},
+          {"color": "#2c1160", "position": 1}
+        ]
+      }
+    }
+  }
+}
+```
+
+- **`colors` is what draws the scale.** `palette` alone changed nothing (seen 2026-12-23): it only tells the editor which palette is selected. Any list of colors works, from `position` 0 to 1.
+- `mode`: `continuous` or `discrete`. For discrete classes, `stops`: `equidistant`, `quantiles`, `pretty`, `natural`, or `custom` with `customStops`.
+- Continuous shows the overall pattern; discrete is easier to read against the legend, and right when a threshold matters (`stops: "custom"`).
+- Diverging scales: set `rangeCenter` to the neutral value.
+
+To start from the palettes of the default theme:
+
+```bash
+curl -s "https://api.datawrapper.de/v3/themes/datawrapper?extend=true" -H "Authorization: Bearer $DATAWRAPPER_API" | jq -c '.data.colors.gradients | to_entries[]'
+```
+
+On 2026-12-23 there were nine: 0 green-blue, 1 yellow-purple, 2 yellow-blue, 3 yellow-green, 4 pink-purple, 5 yellow-dark blue, then three diverging: 6 brown-teal, 7 pink-green, 8 red-blue. The first color is often close to white: if the user asks for "yellow", use a stronger one.
+
+## Choosing
+
+- Few strong colors: highlight what the title talks about, leave the rest gray.
+- Sequential scale for low to high, diverging only when there is a meaningful middle.
+- Do not rely on red against green.

@@ -1,23 +1,23 @@
-# Datawrapper — Creating a Locator Map
+# Datawrapper - Locator map
 
 A locator map shows WHERE something is located or happened. Chart type: `locator-map`.
 Unlike choropleth maps, locator maps use markers (points, areas, lines, arrows) placed on
-a basemap — they don't color regions by a data value.
+a basemap - they don't color regions by a data value.
 
 ---
 
 ## ⚠️ How markers are stored (read first)
 
 Markers are NOT a separate REST resource. There is **no `/markers` endpoint**
-(`GET`/`POST /v3/charts/<ID>/markers` both return 404). All markers — points,
-areas, and arrows — live in the chart **data**, written as a single JSON object:
+(`GET`/`POST /v3/charts/<ID>/markers` both return 404). All markers - points,
+areas, and arrows - live in the chart **data**, written as a single JSON object:
 
 ```json
 { "markers": [ { ...marker1... }, { ...marker2... } ] }
 ```
 
 Write them with `PUT /v3/charts/<ID>/data` (Content-Type `application/json`).
-Each PUT **replaces** the whole marker set — to add a marker, include all the
+Each PUT **replaces** the whole marker set - to add a marker, include all the
 existing ones too. `"metadata": {"data": {"json": true}}` must be set on the chart.
 
 ---
@@ -26,31 +26,33 @@ existing ones too. `"metadata": {"data": {"json": true}}` must be set on the cha
 
 ### 1. Create
 ```bash
-curl -s -X POST "https://api.datawrapper.de/v3/charts" \
-  -H "Authorization: Bearer $DATAWRAPPER_API" \
-  -H "Content-Type: application/json" \
-  -d '{"title": "My locator map", "type": "locator-map"}'
+curl -s -X POST "https://api.datawrapper.de/v3/charts" -H "Authorization: Bearer $DATAWRAPPER_API" -H "Content-Type: application/json" -d '{"title": "My locator map", "type": "locator-map"}'
 # → save the returned "id"
 ```
 
 ### 2. Configure map view and style
-```bash
-curl -s -X PATCH "https://api.datawrapper.de/v3/charts/<ID>" \
-  -H "Authorization: Bearer $DATAWRAPPER_API" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "metadata": {
-      "data": { "json": true },
-      "visualize": {
-        "view": {
-          "center": [12.492, 41.890],
-          "zoom": 6,
-          "height": 100
-        },
-        "style": "dw-light"
-      }
+Save the settings as `settings.json`:
+
+```json
+{
+  "metadata": {
+    "data": {
+      "json": true
+    },
+    "visualize": {
+      "view": {
+        "center": [12.492, 41.89],
+        "zoom": 6,
+        "height": 100
+      },
+      "style": "dw-light"
     }
-  }'
+  }
+}
+```
+
+```bash
+curl -s -X PATCH "https://api.datawrapper.de/v3/charts/<ID>" -H "Authorization: Bearer $DATAWRAPPER_API" -H "Content-Type: application/json" --data-binary @settings.json
 ```
 
 Note: `"data": {"json": true}` is required for locator maps.
@@ -59,13 +61,13 @@ Note: `"data": {"json": true}` is required for locator maps.
 
 | Property | Description | Example |
 |---|---|---|
-| `center` | `[longitude, latitude]` — map center | `[12.492, 41.890]` (Rome) |
-| `zoom` | 0–15 (0 = world, 10 = city, 15 = street) | `6` |
+| `center` | `[longitude, latitude]` - map center | `[12.492, 41.890]` (Rome) |
+| `zoom` | 0-22 (0 = world, 10 = city, 15 = street) | `6` |
 | `height` | Aspect ratio % (100 = square, 50 = wide landscape) | `75` |
 | `bearing` | Rotation in degrees (0 = north up) | `0` |
 | `fit` | Bounding box guaranteed to be visible on all screen sizes | see below |
 
-**fit** — use when the map must always show a specific area regardless of embed size:
+**fit** - use when the map must always show a specific area regardless of embed size:
 ```json
 "fit": {
   "top":    [longitude, latitude],
@@ -77,13 +79,17 @@ Note: `"data": {"json": true}` is required for locator maps.
 
 ### Map styles
 
-| Style | Description |
+Compared on exported images, default theme, 2026-12-23:
+
+| Style | Result |
 |---|---|
-| `dw-light` | Light, clean (good default) |
-| `dw-earth` | Terrain-like, natural colors |
-| `dw-white` | Minimalist white |
-| `dw-dark` | Dark background |
-| `dw-white-invert` | High-contrast white |
+| `dw-light` | light blue water, light grey land (default) |
+| `dw-earth` | blue, sand and green |
+| `dw-white-invert` | white land, light blue water |
+| `dw-white` | white water, light grey land; works but is not documented |
+| `dw-gray` | documented, but identical to `dw-light` |
+
+An unknown name (`dw-dark`, for example) falls back to `dw-light` with no error.
 
 ### Layer visibility control
 ```json
@@ -106,13 +112,10 @@ Note: `"data": {"json": true}` is required for locator maps.
 Build the full `{"markers":[...]}` object and PUT it to `/data`:
 
 ```bash
-curl -s -X PUT "https://api.datawrapper.de/v3/charts/<ID>/data" \
-  -H "Authorization: Bearer $DATAWRAPPER_API" \
-  -H "Content-Type: application/json" \
-  --data-binary @markers.json
+curl -s -X PUT "https://api.datawrapper.de/v3/charts/<ID>/data" -H "Authorization: Bearer $DATAWRAPPER_API" -H "Content-Type: application/json" --data-binary @markers.json
 ```
 
-`markers.json` is the full `{"markers":[...]}` object — every marker on the map
+`markers.json` is the full `{"markers":[...]}` object - every marker on the map
 (one PUT = full replace). The snippets below show a single marker each; put them
 as entries inside the `markers` array, do not PUT a bare object.
 
@@ -199,13 +202,13 @@ Arrow fields:
 | `arrowType` | `"line"` \| `"flow"` | `flow` = variable-width band (volume) |
 | `head` | `"triangle"` \| `"lines"` | arrowhead style |
 | `bidirectional` | `true` \| `false` | `true` = heads on both ends |
-| `curve.angle` | degrees | `0` = straight; sign = bulge side. **Counterintuitive** — see note below |
-| `curve.offset` | `0`–`1` | moves the arc apex along the arrow (`0.5` = middle) |
+| `curve.angle` | degrees | `0` = straight; sign = bulge side. **Counterintuitive** - see note below |
+| `curve.offset` | `0`-`1` | moves the arc apex along the arrow (`0.5` = middle) |
 | `lineWeight` | `"style0"` / `"style1"` / `"style2"` | thickness preset for `line` arrows |
-| `flowWeight` | number (e.g. `1`–`100`) | band thickness for `flow` arrows |
+| `flowWeight` | number (e.g. `1`-`100`) | band thickness for `flow` arrows |
 | `gradient` | `true` \| `false` | fade the color along the arrow |
 | `taper` | `{direction, headStrength, tailStrength}` | shape of a `flow` band |
-| `color` / `opacity` | hex / `0`–`1` | |
+| `color` / `opacity` | hex / `0`-`1` | |
 
 All arrow fields are writable via the API and render in the published map.
 Optional: `data.tipLabel` / `data.tailLabel` to label the endpoints,
@@ -213,16 +216,16 @@ Optional: `data.tipLabel` / `data.tailLabel` to label the endpoints,
 
 #### Curving an arrow (important)
 
-`curve.angle` is **not** "how much to curve" — its behaviour is counterintuitive
+`curve.angle` is **not** "how much to curve" - its behaviour is counterintuitive
 and depends on the arrow's length:
 
 - `0` = straight (always safe).
 - Values **close to 0** (e.g. `5`, `-8`) produce a HUGE, looping arc, especially
-  on long arrows — not a gentle bend.
+  on long arrows - not a gentle bend.
 - Natural, gentle curves use **larger** magnitudes, and the longer the arrow the
   larger the angle needed. Rough heuristic: `|angle| ≈ chord_length_km / 2.5`.
   Observed good values: short hop (~90 km) → `40`; cross-region (~230 km) → `~120`.
-- The **sign** flips which side the arc bulges. `curve.offset` (0–1) slides the
+- The **sign** flips which side the arc bulges. `curve.offset` (0-1) slides the
   apex along the arrow.
 
 Because the mapping is non-linear, the reliable way to set a curve is to draw/adjust
@@ -232,22 +235,9 @@ it once in the editor (`https://app.datawrapper.de/chart/<ID>/visualize`, step
 
 ---
 
-## Publish and export
-```bash
-# Publish
-curl -s -X POST "https://api.datawrapper.de/v3/charts/<ID>/publish" \
-  -H "Authorization: Bearer $DATAWRAPPER_API" > /dev/null
+## Check
 
-# Wait for CDN to update — do NOT skip this
-sleep 6
-
-# Export PNG
-curl -s "https://api.datawrapper.de/v3/charts/<ID>/export/png?unit=px&width=1200&height=800&scale=1" \
-  -H "Authorization: Bearer $DATAWRAPPER_API" \
-  --output locator_map.png
-```
-
-Always read the exported PNG to verify markers and map extent look correct.
+Export the PNG (SKILL.md, step 5): markers, labels and extent can only be judged there.
 
 ---
 

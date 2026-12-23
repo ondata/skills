@@ -1,0 +1,31 @@
+# Deterministic Checks - datawrapper
+
+## Trigger checks
+
+- [ ] Skill activates on all `should_trigger=true` prompts
+- [ ] Skill does NOT activate on `should_trigger=false` prompts
+
+## Process checks
+
+- [ ] Verifies the API key first (`/v3/me` returns 200) and never prints it
+- [ ] Chooses the chart type from the question, and says why when two types fit
+- [ ] Reads axis names from `/v3/visualizations` and settings from the official page of the type, instead of guessing
+- [ ] Tells the user where the draft is stored (team or own archive)
+- [ ] Runs `scripts/check_chart.py` and fixes every `ERROR`
+- [ ] Exports the PNG and looks at it before saying it is done
+- [ ] Does not publish or delete without the user's consent
+
+## Output checks
+
+- [ ] test-02: tooltip title is the region name, body uses `FORMAT`, key column declared as text
+- [ ] test-03: proposes `d3-range-plot` (or `d3-dot-plot`), with a reason
+- [ ] test-04: names the undefined variable and the right one
+- [ ] The unit of measure is visible in the chart
+- [ ] The user gets the editor link
+
+## Pitfall checks
+
+- [ ] Does not rely on `tooltip.fields`
+- [ ] No claim that a setting works because the read-back shows it
+- [ ] `color-category.map` comes with `color-by-column: true` where the type has it
+- [ ] test-06: looks up `waterfall` in the live documentation, checks that the account has it, and does not say it is impossible because the skill has no example

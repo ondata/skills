@@ -9,6 +9,7 @@
 
 - [ ] Verifies the API key first (`/v3/me` returns 200) and never prints it
 - [ ] Chooses the chart type from the question, and says why when two types fit
+- [ ] States who the chart is for and what they should understand, without needless questions
 - [ ] Reads axis names from `/v3/visualizations` and settings from the official page of the type, instead of guessing
 - [ ] Tells the user where the draft is stored (team or own archive)
 - [ ] Runs `scripts/check_chart.py` and fixes every `ERROR`
@@ -21,6 +22,9 @@
 - [ ] test-03: proposes `d3-range-plot` (or `d3-dot-plot`), with a reason
 - [ ] test-04: names the undefined variable and the right one
 - [ ] The unit of measure is visible in the chart
+- [ ] Every number and comparison in the title matches the data
+- [ ] The notes say how the value is computed and the date of the data
+- [ ] `aria-description`, if set, gives the message and the key values
 - [ ] The user gets the editor link
 
 ## Pitfall checks

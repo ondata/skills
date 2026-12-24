@@ -43,7 +43,13 @@ Anything but `200`: stop and tell the user that `DATAWRAPPER_API` is not set or 
 
 ## Step 1 - From the question to the chart type
 
-Start from what the reader should understand, then from the shape of the data.
+Start from who reads and why, then from what they should understand, then from the shape of the data. If the request does not say, infer it and state it in one line; ask only when the answer would change the chart.
+
+| The reader wants to | Usually | So |
+|---|---|---|
+| Know the current state | general public | one simple chart, one message, plain words |
+| Monitor what works and what does not | who runs the service | breakdowns, comparisons, small multiples or a table |
+| Decide where to go | who sets the policy | values against a target, a threshold or an average |
 
 | The reader should see | Type | Notes |
 |---|---|---|
@@ -68,6 +74,8 @@ Start from what the reader should understand, then from the shape of the data.
 | Exact values to look up | `tables` | |
 
 `dual-axis` and `waterfall` are documented, but on 2026-12-23 the API answered `Invalid visualization type` for both with the account used for the tests, and they were missing from `/v3/visualizations`. Check there before proposing them.
+
+Treemaps, radar charts, alluvial (Sankey) and network diagrams were not among the types on 2026-12-24. If the user asks for one, say so and offer the closest type that answers the same question: bars for a treemap or a radar; for flows and networks, another tool.
 
 If two types fit, say which one you would use and why, and let the user choose.
 
@@ -97,6 +105,7 @@ Then read the reference for the task:
 | Colors of series, categories and scales | [references/colors.md](references/colors.md) |
 | Tooltips on choropleth maps, symbol maps, scatter plots | [references/tooltips.md](references/tooltips.md) |
 | Text labels, arrows, highlighted periods | [references/annotations.md](references/annotations.md) |
+| Contrast, alternative text, data download, color blindness | [references/accessibility.md](references/accessibility.md) |
 | Choropleth map | [references/choropleth-map.md](references/choropleth-map.md) |
 | Locator map | [references/locator-map.md](references/locator-map.md) |
 
@@ -125,8 +134,8 @@ curl -s -X PATCH "https://api.datawrapper.de/v3/charts/$CHART_ID" -H "Authorizat
 {
   "language": "it-IT",
   "metadata": {
-    "describe": {"intro": "What the chart shows, with the unit", "source-name": "Source", "source-url": "https://example.org", "byline": "Author", "aria-description": "Text alternative for screen readers"},
-    "annotate": {"notes": "Method and caveats"},
+    "describe": {"intro": "What the chart shows, with the unit", "source-name": "Source", "source-url": "https://example.org", "byline": "Author"},
+    "annotate": {"notes": "How the value is computed, out of what total, data updated to which date"},
     "axes": {},
     "visualize": {}
   }
@@ -144,6 +153,8 @@ python3 scripts/check_chart.py "$CHART_ID"
 ```
 
 The script (path relative to this skill, read-only, standard library only) reports what the API accepts silently: axes that do not exist or point to missing columns, undefined tooltip variables, map keys that match no region, settings outside the official schema, settings that do nothing or too much together (colors without `color-by-column`, a unit written twice, place names on a municipal map). Fix every `ERROR`; for a `WARN`, look at the image.
+
+The script does not read the title. Before exporting, recompute from the data every number and comparison in the title and intro: a count such as "six regions above the average" is easy to get wrong.
 
 ```bash
 curl -s "https://api.datawrapper.de/v3/charts/$CHART_ID/export/png?unit=px&mode=rgb&width=600&height=auto&zoom=2" -H "Authorization: Bearer $DATAWRAPPER_API" -o chart.png

@@ -147,7 +147,7 @@ If the data does not say how the value is computed or how recent it is, do not g
 
 `language` sets decimal separators and the built-in texts. `organizationId: null` can go in this same file.
 
-`get-the-data` adds a link to download the data once the chart is published: the whole CSV you uploaded, so upload only the columns that can be public.
+`get-the-data` is meant to add a link to download the data to the published chart (not checked on a published one yet). Treat everything you upload as public: leave out columns that must not be.
 
 PATCH is a deep merge: old keys stay. To remove one, send it as `null`.
 

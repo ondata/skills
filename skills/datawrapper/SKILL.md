@@ -143,13 +143,13 @@ PATCH is a deep merge: old keys stay. To remove one, send it as `null`.
 python3 scripts/check_chart.py "$CHART_ID"
 ```
 
-The script (path relative to this skill, read-only, standard library only) reports what the API accepts silently: axes that do not exist or point to missing columns, undefined tooltip variables, map keys that match no region, settings outside the official schema. Fix every `ERROR`; for a `WARN`, look at the image.
+The script (path relative to this skill, read-only, standard library only) reports what the API accepts silently: axes that do not exist or point to missing columns, undefined tooltip variables, map keys that match no region, settings outside the official schema, settings that do nothing or too much together (colors without `color-by-column`, a unit written twice, place names on a municipal map). Fix every `ERROR`; for a `WARN`, look at the image.
 
 ```bash
 curl -s "https://api.datawrapper.de/v3/charts/$CHART_ID/export/png?unit=px&mode=rgb&width=600&height=auto&zoom=2" -H "Authorization: Bearer $DATAWRAPPER_API" -o chart.png
 ```
 
-Export works on drafts, there is no need to publish. Use `height=auto`: without it a map can come out small in a 400 px high image. Open the PNG and compare it with what was asked, before telling the user it is done. Tooltips do not appear in a PNG: see [references/tooltips.md](references/tooltips.md).
+Export works on drafts, there is no need to publish. Use `height=auto` for charts: without it a map can come out small in a 400 px high image. For a map with many small regions, such as municipalities, set the height too (`width=900&height=1300`): with `height=auto` a wider image only adds margins and the map stays small (see [references/choropleth-map.md](references/choropleth-map.md)). Open the PNG and compare it with what was asked, before telling the user it is done. Tooltips do not appear in a PNG: see [references/tooltips.md](references/tooltips.md).
 
 Repeat steps 4 and 5 until the image is right.
 

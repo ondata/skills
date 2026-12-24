@@ -19,7 +19,7 @@
 }
 ```
 
-- On `d3-bars` and `d3-bars-grouped`, `color-category.map` without `color-by-column: true` changes nothing (seen 2026-12-23). `d3-lines`, `d3-area`, `multiple-lines` and `stacked-column-chart` do not have `color-by-column`: the map is enough.
+- On `d3-bars`, `d3-bars-grouped` and `d3-bars-stacked`, `color-category.map` without `color-by-column: true` changes nothing (seen 2026-12-23, stacked on 2026-12-24): the default palette stays, with no error. `d3-lines`, `d3-area`, `multiple-lines` and `stacked-column-chart` do not have `color-by-column`: the map is enough.
 - The names must match exactly. With several series they are the column headers; with one series they are the values of the column in `axes.colors` (on `d3-bars`, for example, `"axes": {"labels": "Area", "bars": "2025", "colors": "Area"}`).
 - `custom-colors` (`{"name": "#hex"}`) is an older, undocumented form. It still worked on lines, bars and grouped bars on 2026-12-23. Prefer the documented one.
 

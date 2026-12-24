@@ -56,6 +56,7 @@ An axis or a label without its unit is wrong. Set the unit on the column:
 }
 ```
 
+- Put the unit in one place only. `number-append: " %"` on the column plus a format that already contains it (`"value-label-format": "0 %"`) printed `78 % %` on `d3-bars-stacked` (2026-12-24).
 - `describe.number-append` had no visible effect on lines and grouped bars on 2026-12-23: do not count on it.
 - Format strings: `0` (integer), `0.0`, `0,0` (thousands), `0.0 %` (a unit can go inside), `0.0a` (1.2k). Which `...-format` properties exist depends on the type: look them up.
 - State the unit in `describe.intro` too.
@@ -74,5 +75,6 @@ An axis or a label without its unit is wrong. Set the unit on the column:
 | Lines | about 5 highlighted | `multiple-lines` |
 
 - The title says what the reader should learn, the intro says what is measured, when, and in which unit.
+- Check every claim in the title and intro against the data before exporting: counts, shares, and words that describe a place or group ("inland", "all in the South"). A title that says more than the numbers is the error the reader remembers.
 - Spell out each abbreviation once, in the intro or in the notes.
 - Titles accept inline HTML to color a word like its line: `Unemployment at <span style="color:#c0392b">historic lows</span>`.

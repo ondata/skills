@@ -76,5 +76,6 @@ An axis or a label without its unit is wrong. Set the unit on the column:
 
 - The title says what the reader should learn, the intro says what is measured, when, and in which unit.
 - Check every claim in the title and intro against the data before exporting: counts, shares, and words that describe a place or group ("inland", "all in the South"). A title that says more than the numbers is the error the reader remembers.
+- Lines, dots and ranges may start above zero, but then say it in `annotate.notes` ("The vertical axis does not start at zero"): differences look larger than they are. `custom-range-y: ["0", ""]` starts lines at zero.
 - Spell out each abbreviation once, in the intro or in the notes.
 - Titles accept inline HTML to color a word like its line: `Unemployment at <span style="color:#c0392b">historic lows</span>`.

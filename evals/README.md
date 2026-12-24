@@ -6,7 +6,7 @@ Evaluation results for each skill in the collection.
 
 | Skill | Prompts | Last run | Score | Status |
 |---|---|---|---|---|
-| [datawrapper](datawrapper/) | 9 (1 run) | 2026-12-23 | 75/100 | 🟡 partial |
+| [datawrapper](datawrapper/) | 9 | 2026-12-24 | 86/100 | 🟡 |
 | [openalex](openalex/) | 8 | 2026-02-14 | 78/100 | 🟡 |
 
 ## How to add evals for a skill

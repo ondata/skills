@@ -43,7 +43,7 @@ Anything but `200`: stop and tell the user that `DATAWRAPPER_API` is not set or 
 
 ## Step 1 - From the question to the chart type
 
-Start from who reads and why, then from what they should understand, then from the shape of the data. If the request does not say, infer it and state it in one line; ask only when the answer would change the chart.
+Start from who reads and why, then from what they should understand, then from the shape of the data. If the request does not say, infer it and go on; ask only when the answer would change the chart. The reader and the message go in the final answer (step 6), so that the user can correct them.
 
 | The reader wants to | Usually | So |
 |---|---|---|
@@ -142,6 +142,8 @@ curl -s -X PATCH "https://api.datawrapper.de/v3/charts/$CHART_ID" -H "Authorizat
 }
 ```
 
+If the data does not say how the value is computed or how recent it is, do not guess and do not drop it silently: leave it out of the notes and tell the user what is missing.
+
 `language` sets decimal separators and the built-in texts. `organizationId: null` can go in this same file.
 
 PATCH is a deep merge: old keys stay. To remove one, send it as `null`.
@@ -175,7 +177,13 @@ curl -s "https://api.datawrapper.de/v3/charts/$CHART_ID" -H "Authorization: Bear
 
 Every later change needs a new publish to become visible to readers.
 
-Finish by giving the user the editor link, `https://app.datawrapper.de/chart/<ID>/visualize`, and where the chart is stored. Delete drafts only when the user agrees:
+Whether or not the chart is published, the final answer always has:
+
+- **For whom and what**: one line such as "For a general reader, to see that the gap is closing". Say it is your assumption, if the user did not state it.
+- **What is missing**: method, date or source that the data does not give.
+- **Where**: the editor link, `https://app.datawrapper.de/chart/<ID>/visualize`, and where the chart is stored.
+
+Delete drafts only when the user agrees:
 
 ```bash
 curl -s -X DELETE "https://api.datawrapper.de/v3/charts/$CHART_ID" -H "Authorization: Bearer $DATAWRAPPER_API"

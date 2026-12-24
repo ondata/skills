@@ -54,6 +54,41 @@ Common ones, read on 2026-12-23:
 
 Prefer codes to names: `PRO_COM` rather than `COMUNE`, because names repeat and are spelled differently. Italian codes in a basemap have no leading zeros. Municipalities and provinces change over time: pick the map of the same year as the data.
 
+## Two categories (yes/no)
+
+To color regions by a yes/no, use a numeric column with 0 and 1, a discrete scale with custom stops and custom legend labels. Seen working on 2026-12-24 on `italy-municipalities-2025`:
+
+```json
+{"metadata": {"visualize": {
+  "colorscale": {"mode": "discrete", "stops": "custom", "customStops": [0, 0.5, 1], "stopCount": 2,
+    "colors": [{"color": "#d9572b", "position": 0}, {"color": "#dcdcdc", "position": 1}]},
+  "legends": {"color": {"enabled": true, "labels": "custom", "customLabels": ["No", "Yes"]}}
+}}}
+```
+
+Keep a text column (`Sì`/`No`) next to the 0/1 for the tooltip.
+
+## A readable static map of many small regions
+
+On a municipal map (about 7,900 polygons) the white borders cover the small, dense municipalities, and a whole area looks white. Neither the schema nor the theme has a setting for border width or color (checked 2026-12-24). Two things worked:
+
+- **Light neutral for the background category, a strong color only for the subject.** With dark blue against orange, the borders made the North look white; with `#dcdcdc` for "with" and `#d9572b` for "without", the white border blends into the grey and only the orange stands out. Put the subject of the title in the strong color.
+- **Export with an explicit height.** With `height=auto` a wider image did not make the map bigger: only the margins grew. `width=900&height=1300&zoom=2` gave a map about twice as large, with the same thin borders. Raising `zoom` alone scales the borders too.
+
+A provincial map of the same data (share per province) is a good companion: it shows the pattern that the municipal map shows only as texture.
+
+## Place labels
+
+On `italy-municipalities-2025` the PNG came out full of town names, even though the schema gives `labels.enabled` as `false` by default (2026-12-24). On a dense map they hide the data: switch them off explicitly.
+
+```json
+{"metadata": {"visualize": {"labels": {"enabled": false, "places": []}}}}
+```
+
+## Codes from another year
+
+When the data and the basemap are from different years, codes do not match even for municipalities that did not change: from 1 January 2026 all Sardinian municipalities have new ISTAT codes, so 2026 data on `italy-municipalities-2025` left 380 of them grey. Bridge through a code that does not change, such as the cadastral code (`COD_CATASTO` in ISTAT's lists at the two dates), and give merged municipalities a row for each old code. Then `check_chart.py` should list only the few regions really missing from the map.
+
 ## Only part of a map
 
 There is no basemap for every area: for the provinces of one region, use the national map, upload only the rows you need, and crop.

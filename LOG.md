@@ -1,5 +1,9 @@
 # LOG
 
+## 2026-12-24
+
+- `datawrapper`: what five test charts on AgID's accessibility statements showed (municipal and provincial choropleths, columns, stacked bars, bars). Choropleth reference: yes/no maps with a 0/1 column, custom stops and custom legend labels; a readable static map of about 7,900 municipalities (light grey for the background category so the white borders blend in, a strong color only for the subject, export with an explicit height, since `height=auto` does not enlarge the map and no setting changes the borders); place labels to switch off explicitly on `italy-municipalities-2025`; bridging data and basemap of different years through the cadastral code (Sardinian ISTAT codes changed on 1/1/2026). Colors: `d3-bars-stacked` also needs `color-by-column`. Data and axes: a unit both in `number-append` and in the format prints twice (`78 % %`)
+
 ## 2026-12-23
 
 - `datawrapper`: rewritten around a guided path (question and data shape, chart type, live lookup, draft, check, look at the image, publish only on request). All 27 official types are listed, and the skill points to Datawrapper's machine-readable docs for everything else. Prompted by Datawrapper documenting every setting of its visualizations in December 2026

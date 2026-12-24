@@ -72,7 +72,7 @@ Keep a text column (`Sì`/`No`) next to the 0/1 for the tooltip.
 
 On a municipal map (about 7,900 polygons) the white borders cover the small, dense municipalities, and a whole area looks white. Neither the schema nor the theme has a setting for border width or color (checked 2026-12-24). Two things worked:
 
-- **Light neutral for the background category, a strong color only for the subject.** With dark blue against orange, the borders made the North look white; with `#dcdcdc` for "with" and `#d9572b` for "without", the white border blends into the grey and only the orange stands out. Put the subject of the title in the strong color.
+- **Light neutral for the background category, a strong color only for the subject.** With dark blue against orange, the borders made the North look white; with `#dcdcdc` for "with" and `#d9572b` for "without", the white border blends into the grey and only the orange stands out. Put the subject of the title in the strong color. The price: `#dcdcdc` on white has a contrast of 1.37:1, below the 3:1 of the accessibility rules. A grey that passes (`#949494`, with `#7a1f05` for the subject) brought the white borders back and the map was harder to read (2026-12-24). If the map must comply, use the passing pair, or a provincial map; in any case offer the data as a table or download.
 - **Export with an explicit height.** With `height=auto` a wider image did not make the map bigger: only the margins grew. `width=900&height=1300&zoom=2` gave a map about twice as large, with the same thin borders. Raising `zoom` alone scales the borders too.
 
 A provincial map of the same data (share per province) is a good companion: it shows the pattern that the municipal map shows only as texture.

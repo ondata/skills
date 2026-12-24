@@ -64,4 +64,5 @@ On 2026-12-23 there were nine: 0 green-blue, 1 yellow-purple, 2 yellow-blue, 3 y
 
 - Few strong colors: highlight what the title talks about, leave the rest gray.
 - Sequential scale for low to high, diverging only when there is a meaningful middle.
-- Do not rely on red against green.
+- Do not rely on red against green. For a diverging scale, blue - light grey - orange (`#2166ac`, `#dddddd`, `#d9572b`) kept its two ends apart in a simulation of deuteranopia; green - yellow - orange, which some guides suggest, did not: both ends became the same brown (2026-12-24).
+- Do not rely on color alone, but do not give every line its own color, dash and symbol either: it is noise. Direct labels, plus a different dash for lines that share a color, are enough. More in [accessibility.md](accessibility.md).

@@ -12,6 +12,10 @@ Nord,5.1,4.8,4.4
 Centro,7.9,7.2,6.8
 ```
 
+One row per category (or date) and one value per cell: if a category repeats, aggregate first, by count, sum or mean according to the question. Do not average percentages or rates of groups of different size: recompute them from the totals.
+
+If a line has so many points that the noise hides the trend (daily data over years), aggregate by week or month and say so in the intro.
+
 Clean the data first. No negative values in pies and stacked charts: they distort the total.
 
 ## Axes: which column does what

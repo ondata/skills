@@ -137,7 +137,8 @@ curl -s -X PATCH "https://api.datawrapper.de/v3/charts/$CHART_ID" -H "Authorizat
     "describe": {"intro": "What the chart shows, with the unit", "source-name": "Source", "source-url": "https://example.org", "byline": "Author"},
     "annotate": {"notes": "How the value is computed, out of what total, data updated to which date"},
     "axes": {},
-    "visualize": {}
+    "visualize": {},
+    "publish": {"blocks": {"get-the-data": true}}
   }
 }
 ```
@@ -145,6 +146,8 @@ curl -s -X PATCH "https://api.datawrapper.de/v3/charts/$CHART_ID" -H "Authorizat
 If the data does not say how the value is computed or how recent it is, do not guess and do not drop it silently: leave it out of the notes and tell the user what is missing.
 
 `language` sets decimal separators and the built-in texts. `organizationId: null` can go in this same file.
+
+`get-the-data` adds a link to download the data once the chart is published: the whole CSV you uploaded, so upload only the columns that can be public.
 
 PATCH is a deep merge: old keys stay. To remove one, send it as `null`.
 
@@ -154,7 +157,7 @@ PATCH is a deep merge: old keys stay. To remove one, send it as `null`.
 python3 scripts/check_chart.py "$CHART_ID"
 ```
 
-The script (path relative to this skill, read-only, standard library only) reports what the API accepts silently: axes that do not exist or point to missing columns, undefined tooltip variables, map keys that match no region, settings outside the official schema, settings that do nothing or too much together (colors without `color-by-column`, a unit written twice, place names on a municipal map). Fix every `ERROR`; for a `WARN`, look at the image.
+The script (path relative to this skill, read-only, standard library only) reports what the API accepts silently: axes that do not exist or point to missing columns, undefined tooltip variables, map keys that match no region, settings outside the official schema, settings that do nothing or too much together (colors that readers may confuse, labels on more than one row, colors without `color-by-column`, a unit written twice, place names on a municipal map). Fix every `ERROR`; for a `WARN`, look at the image.
 
 The script does not read the title. Before exporting, recompute from the data every number and comparison in the title and intro: a count such as "six regions above the average" is easy to get wrong.
 

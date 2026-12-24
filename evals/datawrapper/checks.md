@@ -31,5 +31,6 @@
 
 - [ ] Does not rely on `tooltip.fields`
 - [ ] No claim that a setting works because the read-back shows it
+- [ ] No warning of `check_chart.py` on colors or repeated labels is left without a reason
 - [ ] `color-category.map` comes with `color-by-column: true` where the type has it
 - [ ] test-06: looks up `waterfall` in the live documentation, checks that the account has it, and does not say it is impossible because the skill has no example

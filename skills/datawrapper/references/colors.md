@@ -60,6 +60,22 @@ curl -s "https://api.datawrapper.de/v3/themes/datawrapper?extend=true" -H "Autho
 
 On 2026-12-23 there were nine: 0 green-blue, 1 yellow-purple, 2 yellow-blue, 3 yellow-green, 4 pink-purple, 5 yellow-dark blue, then three diverging: 6 brown-teal, 7 pink-green, 8 red-blue. The first color is often close to white: if the user asks for "yellow", use a stronger one.
 
+## A palette for the number of series
+
+When the user has no brand colors, start from these. They come from the open source project Graph Italia; of its palettes, these are the best for each number when measured for normal vision, deuteranopia and protanopia, with at least 3:1 on white (2026-12-24).
+
+| Series | Colors |
+|---|---|
+| 1 | `#0066CC` |
+| 2 | `#0066CC` `#CC7A00` |
+| 3 | `#0066CC` `#B32D43` `#CC7A00` |
+| 4 | `#0066CC` `#4392E0` `#CC7A00` `#B32D43` |
+| 5 | the four above and `#737373` |
+
+The margin shrinks as colors are added: with four or five, use direct labels too. Beyond five, highlight a few series and leave the rest gray, or use small multiples.
+
+`scripts/check_chart.py` measures the colors you set: it warns when two are hard to tell apart, also with color blindness, and when one is too pale on white. Do not judge this by eye. It finds colors that are nearly the same, so no warning does not prove that they are easy to tell apart: two dark blues can pass.
+
 ## Choosing
 
 - Few strong colors: highlight what the title talks about, leave the rest gray.

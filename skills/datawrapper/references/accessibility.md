@@ -2,7 +2,7 @@
 
 ## What Datawrapper does by itself
 
-According to [its documentation](https://www.datawrapper.de/docs/how-we-make-sure-our-charts-maps-and-tables-are-accessible): readable label colors on light and dark marks, keyboard navigation of the data points, an automatic description for screen readers. The editor also has a colorblind check, which the API does not run.
+According to [its documentation](https://www.datawrapper.de/docs/how-we-make-sure-our-charts-maps-and-tables-are-accessible): readable label colors on light and dark marks, keyboard navigation of the data points, an automatic description for screen readers. The editor also has a colorblind check, which the API does not run: `scripts/check_chart.py` does a similar one.
 
 ## What is left to you
 

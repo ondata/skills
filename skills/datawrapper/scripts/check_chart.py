@@ -71,6 +71,7 @@ def main(chart_id):
 
     schema = json.loads(get(f"{DOCS}/{kind}.json", auth=False))
     against_schema(vis, schema["properties"]["visualize"], "visualize", warnings)
+    settings(kind, vis, meta, schema["properties"]["visualize"].get("properties", {}), errors, warnings)
 
     if kind != "locator-map":
         text = get(f"{API}/v3/charts/{chart_id}/data")
@@ -105,6 +106,20 @@ def main(chart_id):
         print("ERROR", e)
     print(f"{len(errors)} errors, {len(warnings)} warnings")
     return 1 if errors else 0
+
+
+def settings(kind, vis, meta, props, errors, warnings):
+    """Settings that are valid one by one but do nothing, or too much, together."""
+    if (vis.get("color-category") or {}).get("map") and "color-by-column" in props and vis.get("color-by-column") is not True:
+        errors.append("visualize.color-category.map is set but color-by-column is not true: the default colors stay")
+    formats = {k: v for k, v in vis.items() if k.endswith("format") and isinstance(v, str)}
+    for column, fmt in (meta.get("data", {}).get("column-format") or {}).items():
+        unit = ((fmt or {}).get("number-append") or "").strip()
+        for key, value in formats.items():
+            if unit and unit in value:
+                warnings.append(f"unit {unit!r} both in data.column-format.{column}.number-append and in visualize.{key} = {value!r}: it may print twice")
+    if kind == "d3-maps-choropleth" and "municipalities" in str(vis.get("basemap")) and (vis.get("labels") or {}).get("enabled") is not False:
+        warnings.append("municipal basemap without labels.enabled = false: place names came out on the PNG anyway, set it explicitly")
 
 
 def choropleth(vis, axes, meta, columns, rows, errors, warnings):

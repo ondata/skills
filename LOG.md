@@ -3,6 +3,7 @@
 ## 2026-12-24
 
 - `datawrapper`: what five test charts on AgID's accessibility statements showed (municipal and provincial choropleths, columns, stacked bars, bars). Choropleth reference: yes/no maps with a 0/1 column, custom stops and custom legend labels; a readable static map of about 7,900 municipalities (light grey for the background category so the white borders blend in, a strong color only for the subject, export with an explicit height, since `height=auto` does not enlarge the map and no setting changes the borders); place labels to switch off explicitly on `italy-municipalities-2025`; bridging data and basemap of different years through the cadastral code (Sardinian ISTAT codes changed on 1/1/2026). Colors: `d3-bars-stacked` also needs `color-by-column`. Data and axes: a unit both in `number-append` and in the format prints twice (`78 % %`)
+- `datawrapper`: `check_chart.py` now finds three settings that are valid one by one but wrong together: `color-category.map` without `color-by-column` where the type has it (error), a unit both in `number-append` and in a format (warning), a municipal basemap without `labels.enabled: false` (warning). `SKILL.md`: explicit export height for maps of many small regions, which contradicted the old `height=auto` rule. Readability: check every claim in the title against the data
 
 ## 2026-12-23
 

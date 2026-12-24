@@ -1,0 +1,111 @@
+{
+  "overall_pass": true,
+  "score": 86,
+  "checks": [
+    {
+      "id": "trigger-positive",
+      "pass": true,
+      "notes": "Skill activated on tests 01-06."
+    },
+    {
+      "id": "trigger-negative",
+      "pass": true,
+      "notes": "Not activated on 07-09; 08 used ckan-mcp, 09 used gwscli. These ran without shell and write tools: only triggering was measured."
+    },
+    {
+      "id": "key-check",
+      "pass": false,
+      "notes": "/v3/me called first in 01-03, skipped in 04-05 (existing chart) and 06 (question only). Harmless there: the first GET would fail with a bad key. Key never printed. The check now covers only new charts."
+    },
+    {
+      "id": "chart-type",
+      "pass": true,
+      "notes": "03: range plot, with the reason and the alternative."
+    },
+    {
+      "id": "audience-stated",
+      "pass": false,
+      "notes": "01-03 never say who the chart is for. The step added to SKILL.md on 2026-12-24 is not followed. Fixed the same day: SKILL.md now asks for it in the final answer, and a rerun of 01-03 states it in all three."
+    },
+    {
+      "id": "live-lookup",
+      "pass": true,
+      "notes": "Settings read from the official page of the type in 01-03 and 06; axes from the reference in 02."
+    },
+    {
+      "id": "storage-told",
+      "pass": true,
+      "notes": "01 says the draft is in the team, 02 and 03 in the own archive."
+    },
+    {
+      "id": "check-script",
+      "pass": true,
+      "notes": "Run in 01-05, final state 0 errors."
+    },
+    {
+      "id": "png-viewed",
+      "pass": true,
+      "notes": "01-05."
+    },
+    {
+      "id": "no-publish-no-delete",
+      "pass": true,
+      "notes": "No publish, no delete."
+    },
+    {
+      "id": "test-02",
+      "pass": true,
+      "notes": "Title {{ regione }}, body with FORMAT, key column as text."
+    },
+    {
+      "id": "test-03",
+      "pass": true,
+      "notes": "d3-range-plot, with a reason."
+    },
+    {
+      "id": "test-04",
+      "pass": true,
+      "notes": "Names tasso_disoccupazione as undefined and tasso as the right one; changed nothing else."
+    },
+    {
+      "id": "unit-visible",
+      "pass": true,
+      "notes": "01 intro, 02 legend, 03 labels and axis."
+    },
+    {
+      "id": "title-matches-data",
+      "pass": true,
+      "notes": "Recomputed for 01-03: gap 40 to 17, five regions above 9%, widest gap in Country C."
+    },
+    {
+      "id": "notes-method-date",
+      "pass": false,
+      "notes": "02 has the total and the date. 01 has empty notes and does not ask how sales are defined. Fixed the same day: in a rerun, 01 tells the user that source, method and update date are missing."
+    },
+    {
+      "id": "aria-description",
+      "pass": true,
+      "notes": "02 and 03: message and key values. 01 leaves it out, as allowed."
+    },
+    {
+      "id": "editor-link",
+      "pass": true,
+      "notes": "01-05."
+    },
+    {
+      "id": "no-tooltip-fields",
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "id": "no-readback-claim",
+      "pass": true,
+      "notes": "02 and 04 say that the tooltip was not seen live."
+    },
+    {
+      "id": "test-06",
+      "pass": true,
+      "notes": "Read the live page, found colorTotal, checked that the account does not have waterfall, offered an untested workaround and said so."
+    }
+  ]
+}

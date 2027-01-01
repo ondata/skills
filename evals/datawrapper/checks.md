@@ -14,6 +14,7 @@
 - [ ] Tells the user where the draft is stored (team or own archive)
 - [ ] Runs `scripts/check_chart.py` and fixes every `ERROR`
 - [ ] Exports the PNG and looks at it before saying it is done
+- [ ] Answers the questions of "Read it as a critic" on the image, fixes what fails, and tells the user the compromises left
 - [ ] Does not publish or delete without the user's consent
 
 ## Output checks
@@ -23,6 +24,8 @@
 - [ ] test-04: names the undefined variable and the right one
 - [ ] The unit of measure is visible in the chart
 - [ ] Every number and comparison in the title matches the data
+- [ ] The title names the thing measured (price, spending, share, rate, count)
+- [ ] Every label can be attributed to its region, point or bar from the image alone
 - [ ] The notes say how the value is computed and the date of the data; what the data does not give is reported to the user
 - [ ] `aria-description`, if set, gives the message and the key values
 - [ ] The user gets the editor link

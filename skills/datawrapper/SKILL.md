@@ -59,7 +59,7 @@ Start from who reads and why, then from what they should understand, then from t
 | A value against a target | `d3-bars-bullet` | |
 | Change between two moments | `d3-arrow-plot` | |
 | Gap or range between two values | `d3-range-plot` | |
-| Change over time, few dates | `column-chart`, `grouped-column-chart` | |
+| Change over time, few dates | `column-chart`, `grouped-column-chart` | grouped: rows become series, see `transpose` in data-and-axes.md |
 | Change over time, many dates | `d3-lines`, `d3-area` | area for volumes or stacked totals |
 | Many series that would tangle | `multiple-lines`, `multiple-columns` | small multiples |
 | Shares of one whole | `d3-pies`, `d3-donuts` | few slices that add up to 100% |
@@ -104,9 +104,9 @@ Then read the reference for the task:
 | CSV, axes, units and number formats, readability | [references/data-and-axes.md](references/data-and-axes.md) |
 | Colors of series, categories and scales | [references/colors.md](references/colors.md) |
 | Tooltips on choropleth maps, symbol maps, scatter plots | [references/tooltips.md](references/tooltips.md) |
-| Text labels, arrows, highlighted periods | [references/annotations.md](references/annotations.md) |
+| Text labels, arrows, highlighted periods, crowded points on scatter plots | [references/annotations.md](references/annotations.md) |
 | Contrast, alternative text, data download, color blindness | [references/accessibility.md](references/accessibility.md) |
-| Choropleth map | [references/choropleth-map.md](references/choropleth-map.md) |
+| Choropleth map, names and values on regions | [references/choropleth-map.md](references/choropleth-map.md) |
 | Locator map | [references/locator-map.md](references/locator-map.md) |
 
 ## Step 3 - Create and upload the data
@@ -166,6 +166,23 @@ curl -s "https://api.datawrapper.de/v3/charts/$CHART_ID/export/png?unit=px&mode=
 ```
 
 Export works on drafts, there is no need to publish. Use `height=auto` for charts: without it a map can come out small in a 400 px high image. For a map with many small regions, such as municipalities, set the height too (`width=900&height=1300`): with `height=auto` a wider image only adds margins and the map stays small (see [references/choropleth-map.md](references/choropleth-map.md)). Open the PNG and compare it with what was asked, before telling the user it is done. Tooltips do not appear in a PNG: see [references/tooltips.md](references/tooltips.md).
+
+### Read it as a critic
+
+`check_chart.py` finds wrong settings, not a chart that is hard to read or that misleads. Once it is clean, open the PNG and answer these questions from the image alone, as a reader who has not seen the data. A "no" is a defect to fix, not a remark for the final answer.
+
+| Question | Typical defect | Fix |
+|---|---|---|
+| Does the title name the thing measured? | "The cost of groceries" for a price index of food: it can be taken for what households spend | use the word of the indicator; price, spending, share, rate and count are not synonyms |
+| Does the eye land first on what the title says? | the subject of the title has the same look as the rest | strong color, larger label or outline for the subject only |
+| Can each label and mark be attributed without guessing? | a number across two regions, a name between two points | move it, connect it, make it smaller, or remove it; maps: "Names and values on the map" in [references/choropleth-map.md](references/choropleth-map.md) |
+| Do the color classes tell the truth about the distances? | a cut at the average puts 99 and 102 on opposite sides | a neutral class around the reference value |
+| What wrong conclusion would a hurried reader draw? | low prices read as "cheap for those who live there" | say in the notes what the measure leaves out; if that is the real question, propose a second chart |
+| Does it hold at the smallest width where it will be seen? | labels that overlap on a phone | export at `width=380` too, hide or move labels |
+
+These are examples: look for the same kind of defect in other forms. Write down the worst two or three, fix them, export and ask again, because a fix often creates a new defect next to it. After three rounds stop, and tell the user which compromises remain.
+
+If you can start a fresh agent, give it only the PNG and ask what the chart says and what is unclear. Whoever placed the labels already knows what they refer to.
 
 Repeat steps 4 and 5 until the image is right.
 

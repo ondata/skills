@@ -100,6 +100,19 @@ A band without a label means nothing to the reader: always add a text annotation
 - `bg`: outline behind the text, so it stays readable over the marks.
 - `mobileFallback` (default `true`): on narrow screens the text becomes a numbered key below the chart.
 
+## On scatter plots
+
+`auto-labels: true` leaves crowded points without a name; listing them all in `add-labels` prints them over each other (32 points, 2027-01-01). When every point needs its name, set `auto-labels` to `false` and add one text annotation per point, with `position` at its values and a side chosen by hand:
+
+| Side | `align` | `dx`, `dy` |
+|---|---|---|
+| right | `ml` | 9, 0 |
+| left | `mr` | -9, 0 |
+| above | `bc` | 0, -7 |
+| below | `tc` | 0, 7 |
+
+On phones keep only the main ones (`showMobile: false` on the others).
+
 ## On bar charts
 
 Bars use the row, not a vertical coordinate:

@@ -79,6 +79,14 @@ Treemaps, radar charts, alluvial (Sankey) and network diagrams were not among th
 
 If two types fit, say which one you would use and why, and let the user choose.
 
+### Decide how much to show
+
+Three decisions that hold for every type, to take before the settings:
+
+- **What the number is.** Write it in one plain sentence ("the price of the same basket, compared with the EU average"), and name what it can be mistaken for. Use that wording in title and intro.
+- **The form the reader needs.** For a general reader a difference from the reference ("+55%") is easier than an index ("155"); keep the original value in the tooltip. Keep the index when the reader works with it.
+- **How many items get a label.** All of them only if each label has its own free space. Otherwise label the ones the message names, the extremes and the reference, and leave the rest to tooltip, table or data download: fewer readable labels beat many that collide. Say in the intro or notes what the labeled ones are, if it is not obvious.
+
 ## Step 2 - Look up the settings, do not guess them
 
 The settings are unversioned and change, so read them live. Two sources, and neither is enough alone.
@@ -169,20 +177,24 @@ Export works on drafts, there is no need to publish. Use `height=auto` for chart
 
 ### Read it as a critic
 
-`check_chart.py` finds wrong settings, not a chart that is hard to read or that misleads. Once it is clean, open the PNG and answer these questions from the image alone, as a reader who has not seen the data. A "no" is a defect to fix, not a remark for the final answer.
+`check_chart.py` finds wrong settings. It does not see cut or overlapping labels, nor a chart that misleads: 0 warnings says nothing about those. Once it is clean, open the PNG and check these principles from the image alone, as a reader who has not seen the data. They hold for every chart type; the examples only show what a failure looks like.
 
-| Question | Typical defect | Fix |
-|---|---|---|
-| Does the title name the thing measured? | "The cost of groceries" for a price index of food: it can be taken for what households spend | use the word of the indicator; price, spending, share, rate and count are not synonyms |
-| Does the eye land first on what the title says? | the subject of the title has the same look as the rest | strong color, larger label or outline for the subject only |
-| Can each label and mark be attributed without guessing? | a number across two regions, a name between two points | move it, connect it, make it smaller, or remove it; maps: "Names and values on the map" in [references/choropleth-map.md](references/choropleth-map.md) |
-| Do the color classes tell the truth about the distances? | a cut at the average puts 99 and 102 on opposite sides | a neutral class around the reference value |
-| What wrong conclusion would a hurried reader draw? | low prices read as "cheap for those who live there" | say in the notes what the measure leaves out; if that is the real question, propose a second chart |
-| Does it hold at the smallest width where it will be seen? | labels that overlap on a phone | export at `width=380` too, hide or move labels |
+| Principle | Ask | Failures seen | What to do |
+|---|---|---|---|
+| **Say what is measured** | Could the title be read as another quantity? | "the cost of groceries" for a price index, read as household spending | use the word of the indicator: price, spending, income, output, share, rate and count are not synonyms |
+| **Show first what matters** | What does the eye land on? Is it what the title says? | the subject of the title looks like everything else; the darkest color is on a secondary item | strongest color, larger or bold label for the subject, the rest quieter |
+| **Every mark has one owner** | Can each label be attributed without guessing? | a number across two regions, a name between two points, a label lying on a neighbor | inside its element; else smaller; else on empty space with a short line; else drop it. Never on top of another element |
+| **Visual distance = real distance** | Do close values look close, and far values far? | a cut at the average splits 99 and 102; +6% and +22% in one class; -20% as dark as +50% | neutral class around the reference, steps of comparable width and strength on both sides |
+| **Same label, same look** | Do two items that print the same value have the same color? | 94.7 and 95.2 both print "95" but fall in different classes | put the cuts between the printed values (94.5, not 95) |
+| **Missing is not low** | Is "no data" distinct from every class, and explained? | grey for no data next to a grey neutral class | another hue for the neutral class; say in legend or notes what grey is |
+| **Stop the wrong conclusion** | What would a hurried reader conclude that the data does not say? | low prices read as "cheap for those who live there" | say in the notes what the measure leaves out; if that is the real question, propose a second chart |
+| **It holds where it is seen** | Is it readable at every width where it will appear? | labels fine at 800 and 380 px, colliding at 460-700 | export the widths in use (phone: `width=380`); if one fails, fewer labels, or tell the user the minimum width |
 
-These are examples: look for the same kind of defect in other forms. Write down the worst two or three, fix them, export and ask again, because a fix often creates a new defect next to it. After three rounds stop, and tell the user which compromises remain.
+When two principles conflict, attribution wins over completeness: remove a label rather than leave a doubtful one.
 
-If you can start a fresh agent, give it only the PNG and ask what the chart says and what is unclear. Whoever placed the labels already knows what they refer to.
+Write down the worst two or three failures, fix them, export and check again, because a fix often creates a new failure next to it. Three corrections after the first export are the limit: then tell the user which compromises remain. A failure of a kind not listed here counts too.
+
+If you can start a fresh agent, give it only the PNG and ask what the chart says, what each label refers to and what is unclear. Whoever placed the labels already knows the answers.
 
 Repeat steps 4 and 5 until the image is right.
 

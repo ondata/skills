@@ -50,7 +50,9 @@
 - **`colors` is what draws the scale.** `palette` alone changed nothing (seen 2026-12-23): it only tells the editor which palette is selected. Any list of colors works, from `position` 0 to 1.
 - `mode`: `continuous` or `discrete`. For discrete classes, `stops`: `equidistant`, `quantiles`, `pretty`, `natural`, or `custom` with `customStops`.
 - Continuous shows the overall pattern; discrete is easier to read against the legend, and right when a threshold matters (`stops: "custom"`).
+- `customStops` lists minimum, cuts and maximum: N + 1 numbers for N classes, with `stopCount` N. Give N `colors` at positions i / (N - 1), from 0 to 1, and each class gets its own color (seen with 5, 6 and 7 classes, 2027-01-01).
 - Diverging scales: set `rangeCenter` to the neutral value.
+- On a map, a grey neutral class is hard to tell from the grey of regions without data: use another pale hue, such as `#ebdfb5`.
 
 To start from the palettes of the default theme:
 
@@ -59,6 +61,22 @@ curl -s "https://api.datawrapper.de/v3/themes/datawrapper?extend=true" -H "Autho
 ```
 
 On 2026-12-23 there were nine: 0 green-blue, 1 yellow-purple, 2 yellow-blue, 3 yellow-green, 4 pink-purple, 5 yellow-dark blue, then three diverging: 6 brown-teal, 7 pink-green, 8 red-blue. The first color is often close to white: if the user asks for "yellow", use a stronger one.
+
+### Start from a studied scale, do not invent the steps
+
+Tints chosen by eye looked fine and were not: on a diverging scale the -20% class came out darker than the +20% one, and the step from neutral to the first warm class was half the others (measured in OKLab, also with simulated color blindness, 2027-01-01). Start from ColorBrewer:
+
+| Scale | Colors |
+|---|---|
+| Diverging, blue - red (`RdBu`, 9 classes), neutral changed | `#2166ac` `#4393c3` `#92c5de` `#d1e5f0` **`#efe5c8`** `#fddbc7` `#f4a582` `#d6604d` `#b2182b` |
+| Sequential, purple (measured here, not ColorBrewer) | `#e3dcef` `#bfaed9` `#9679bd` `#6c4299` `#3b1361` |
+
+- **Same distance from the center, same position in the scale on both sides.** If the data goes further on one side, use more classes there and leave the other end unused; do not stretch it. For -2, -1, 0, +1, +2, +3: `#4393c3` `#92c5de` `#efe5c8` `#f4a582` `#d6604d` `#b2182b`, which skips the palest pair because it is too close to the neutral.
+- The original neutral of `RdBu` (`#f7f7f7`) is lost on a white page, with white borders: `#efe5c8` is not.
+- On these colors white text reads only on `#2166ac` and `#b2182b`; use dark text on the others.
+- Gradient 8 of the default theme is almost the same scale with 7 colors, but its steps next to the center are too small for classes.
+- **Isolated extremes** (one value at +93% when the others stop at +35%): an open class at the end ("over +50%"), not a wider step for everyone.
+- **A class that swallows the message**: if one class covers most of the area the title talks about, split it. On a map of Italian provinces a class from -49% to -26% gave Naples (-34%) and Agrigento (-49%) the same color.
 
 ## A palette for the number of series
 

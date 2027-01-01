@@ -1,5 +1,11 @@
 # LOG
 
+## 2027-01-01
+
+- `datawrapper`: names and values on choropleth maps, from two maps of 40 European countries on which the values of small countries could not be attributed. Choropleth reference: `text-annotations` at longitude/latitude with name and value, connector lines for small regions, what automatic column labels do with overlaps, hiding labels on phones because `dx`/`dy` are pixels, an outline in the region color (`text-shadow` in the annotation text) for white labels that spill over the border. Scatter plots: placing crowded labels one by one.
+- `datawrapper`: new "Read it as a critic" in step 5. On the same maps the user, not the skill, found the unreadable labels and a title that said spending where the data was prices. Six questions to answer from the image alone, each with a defect seen and its fix, up to three rounds, then the compromises left go in the final answer. Three checks added to the evals; not run yet
+- `datawrapper`: brought back three notes of 2026-12-24 that were only in an installed copy: `transpose` and the percent sign on the axis for `grouped-column-chart`
+
 ## 2026-12-24
 
 - `datawrapper`: ideas from the source code of Graph Italia (`italia/graph-italia`), where design choices are written as rules. Palettes by number of series, only those that held up when measured; one row per category; aggregate noisy lines; data download on by default. `check_chart.py` now warns about colors hard to tell apart (normal vision, deuteranopia, protanopia; Machado matrices and OKLab with a and b doubled, 0.98 correlation with CAM02-UCS on 759 cases), contrast below 3:1 on white, and labels on more than one row (Datawrapper draws two bars with the same name). Not taken: its default colors (two near blues for two series), patterns always on, map legend off by default, no stacked bars on a log scale (Datawrapper documents `scale-y: log` on `d3-lines`, not on stacked bars, columns or areas)

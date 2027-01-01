@@ -4,6 +4,7 @@
 
 - First row: column headers. First column: categories, dates or labels.
 - Wide format for most charts: one column per series.
+- **`grouped-column-chart` reads the table the other way round**: each row becomes a series (a color) and each column a group on the horizontal axis. With a CSV in the usual form (first column = groups, one column per series) it came out inverted on 2026-12-24, with a legend made of the group names. Fix it with `"metadata": {"data": {"transpose": true}}`, or upload the table already transposed. Look at the PNG: the API gives no warning.
 - Regions or cities on a map: one row each, with a column for the readable name (the tooltip needs it).
 
 ```
@@ -63,6 +64,7 @@ An axis or a label without its unit is wrong. Set the unit on the column:
 - Put the unit in one place only. `number-append: " %"` on the column plus a format that already contains it (`"value-label-format": "0 %"`) printed `78 % %` on `d3-bars-stacked` (2026-12-24).
 - `describe.number-append` had no visible effect on lines and grouped bars on 2026-12-23: do not count on it.
 - Format strings: `0` (integer), `0.0`, `0,0` (thousands), `0.0 %` (a unit can go inside), `0.0a` (1.2k). Which `...-format` properties exist depends on the type: look them up.
+- **Percent sign on the axis: `"y-grid-format": "0%"`** (or `0.0%`). In Datawrapper `%` only adds the sign, it does not multiply by 100: 30 becomes `30%` ([docs](https://www.datawrapper.de/docs/custom-number-formats-that-you-can-display-in-datawrapper)). On `grouped-column-chart`, `number-append` on the columns did not reach the axis labels; `y-grid-format: "0%"` did (2026-12-24). Datawrapper writes the unit only on the top label of the axis: that is its style, not an error.
 - State the unit in `describe.intro` too.
 
 ## Grid lines
